@@ -8,17 +8,17 @@ An [Edge](https://godoc.org/github.com/vectaport/flowgraph#Edge) struct holds ch
 
 
 ```
-// flowgraph Edge (augmented channel)                                                                                                      
+// flowgraph Edge                                                                                                                          
 type Edge struct {
 
         // values shared by upstream and downstream Node                                                                                   
-        Name string
-        Data chan Datum
-        Ack chan bool
+        Name string   	  // for trace                                                                                                     
+        Data chan Datum	  // downstream data channel                                                                                       
+        Ack chan bool 	  // upstream request channel                                                                                      
 
         // values unique to upstream and downstream Node                                                                                   
-        Val Datum
-        Rdy bool
+        Val Datum     	  // generic data                                                                                                  
+        Rdy bool      	  // readiness of I/O                                                                                              
 
 }
 ```
@@ -43,14 +43,16 @@ func MakeSinkEdge(name string) Edge
 A [Node](https://godoc.org/github.com/vectaport/flowgraph#Node) is a struct that holds the list of upstream (or source) and downstream (or destination) [Edge](https://godoc.org/github.com/vectaport/flowgraph#Edge)'s:
 
 ```
-// flowgraph Node (augmented goroutine)                                                                                                    
+// flowgraph Node                                                                                                                          
 type Node struct {
-        Id int64
-        Name string
-        Cnt int64
-        Srcs []*Edge
-        Dsts []*Edge
-        RdyFunc RdyTest
-        Cases []reflect.SelectCase
+        Id int64                   // unique id                                                                                            
+        Name string                // for tracing                                                                                          
+        Cnt int64                  // execution count                                                                                      
+        Srcs []*Edge               // upstream links                                                                                       
+        Dsts []*Edge               // downstream links                                                                                     
+        RdyFunc RdyTest            // func to test Edge readiness                                                                          
+        Cases []reflect.SelectCase // select cases to read from Edge's                                                                     
 }
 ```
+
+It also has a unique id, a name for tracing purposes, and an execution count.
