@@ -26,3 +26,10 @@ Datum is the general purpose empty interface that can take on any value:
 MakeEdge initializes the Edge structure with an optional value to initialize data flow:
 
 `func MakeEdge(name string, init_val Datum) Edge`
+
+There are also make routines for Edge's that will only be connected on one end (a dangling edge).  If the upstream end is disconnected it repeatedly supplies a constant value as input to the Node.  If the downstream end is disconnected it continuously sinks any output value:
+
+```
+func MakeConstEdge(name string, init_val Datum) Edge
+func MakeSinkEdge(name string) Edge
+```
