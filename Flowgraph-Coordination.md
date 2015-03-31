@@ -57,5 +57,6 @@ type Node struct {
 
 It also has a function of type RdyTest for evaluating if a Node is ready to fire: 
 ```
+type RdyTest func(*Node) bool
 ```
 If nil the default is to check that all upstream input and downstream requests have happened before firing
