@@ -55,4 +55,7 @@ type Node struct {
 }
 ```
 
-It also has a unique id, a name for tracing purposes, and an execution count.
+It also has a function of type RdyTest for evaluating if a Node is ready to fire: 
+```
+```
+If nil the default is to check that all upstream input and downstream requests have happened before firing
