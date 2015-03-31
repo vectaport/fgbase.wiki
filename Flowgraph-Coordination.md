@@ -62,3 +62,7 @@ type RdyTest func(*Node) bool
 If RdyFunc is nil the default is to check that all upstream input and downstream requests have happened before firing.
 
 Finally it has a slice of [reflect.SelectCase](https://godoc.org/reflect#SelectCase) that is used by [Select](https://godoc.org/github.com/vectaport/flowgraph#Select) to read data and requests without blocking or polling.
+
+[MakeNode](https://godoc.org/github.com/vectaport/flowgraph#MakeNode) initializes the Node structure with a slice for source (or upstream) Edge's and another for destination (or downstream) Edge's.
+
+`func MakeNode(name string, srcs, dsts []*Edge, ready RdyTest) Node `
