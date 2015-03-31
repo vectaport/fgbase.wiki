@@ -37,3 +37,20 @@ There are also make routines for Edge's that will only be connected on one end (
 func MakeConstEdge(name string, init_val Datum) Edge
 func MakeSinkEdge(name string) Edge
 ```
+
+## flowgraph.Node
+
+A [Node](https://godoc.org/github.com/vectaport/flowgraph#Node) is a struct that holds the list of upstream (or source) and downstream (or destination) [Edge](https://godoc.org/github.com/vectaport/flowgraph#Edge)'s:
+
+```
+// flowgraph Node (augmented goroutine)                                                                                                    
+type Node struct {
+        Id int64
+        Name string
+        Cnt int64
+        Srcs []*Edge
+        Dsts []*Edge
+        RdyFunc RdyTest
+        Cases []reflect.SelectCase
+}
+```
