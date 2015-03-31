@@ -67,5 +67,36 @@ Finally it has a slice of [reflect.SelectCase](https://godoc.org/reflect#SelectC
 
 `func MakeNode(name string, srcs, dsts []*Edge, ready RdyTest) Node `
 
-## Example use of Node's and Edge's
+## Example
+
+```
+// Addition goroutine                                                                                                                      
+func FuncAdd(a, b, x Edge) {
+
+        node := MakeNode("add", []*Edge{&a, &b}, []*Edge{&x}, nil)
+
+        for {
+                if node.Rdy() {
+
+                        atmp,btmp,same := Promote(a.Val, b.Val)
+
+                        if(!same) {
+                                _,nm,ln,_ := runtime.Caller(0)
+	                        x.Val = errors.New(fmt.Sprintf("%s:%d (node.Id %d)  incompatible type for add operation (%v,%v)", nm, ln, \
+node.Id, reflect.TypeOf(a), reflect.TypeOf(b)))
+                        } else {
+                                x.Val = func_add(atmp, btmp)
+                        }
+
+                        node.TraceVals()
+
+                        x.SendData()
+			a.SendAck()
+                        b.SendAck()
+                }
+
+		node.Select()
+	}
+}
+```
 
