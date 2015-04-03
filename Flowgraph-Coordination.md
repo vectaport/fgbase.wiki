@@ -139,3 +139,30 @@ func (n *Node) Run() {
         }
 }
 ```
+
+A flowgraph is constructed in the main function by launching all the nodes of a flowgraph as coroutines:
+
+```
+func main() {
+
+	flowgraph.Debug = false
+	flowgraph.Indent = false
+
+	e0 := flowgraph.MakeEdge("e0",nil)
+	e1 := flowgraph.MakeEdge("e1",nil)
+	e2 := flowgraph.MakeEdge("e2",nil)
+	e3 := flowgraph.MakeEdge("e3",nil)
+
+	e0.Aux = 0
+	e1.Aux = 1000
+
+	go tbi(e0)
+	go tbi(e1)
+	go flowgraph.FuncSteerv(e0, e1, e2, e3)
+        go tbo(e2)
+        go tbo(e3)
+
+        time.Sleep(1000000000)
+
+}
+```
