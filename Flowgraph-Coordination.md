@@ -93,7 +93,9 @@ func FuncSteerv(a, b, x, y Edge) {
 }
 ```
 
-The data values to be read from &a and &b and written to either &x and &y are empty interfaces that can be any value.  steervRdy test for the readiness of the entire node:
+The data values to be read from &a and &b and written to either &x and &y are empty interfaces that can be any value.  
+
+steervRdy tests for the readiness of the entire node:
 
 ```
 func steervRdy (n *Node) bool {
@@ -104,5 +106,21 @@ func steervRdy (n *Node) bool {
                 return n.Dsts[1].Rdy
         }
         return false
+}
+```
+
+steervFire prepares for new data and acknowledges to transmit:
+
+```
+func steervFire (n *Node) {
+        a := n.Srcs[0]
+        b := n.Srcs[1]
+        x := n.Dsts[0]
+        y := n.Dsts[1]
+        if (ZeroTest(a.Val)) {
+                x.Val = b.Val
+        } else {
+                y.Val = b.Val
+        }
 }
 ```
