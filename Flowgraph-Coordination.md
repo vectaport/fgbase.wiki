@@ -47,7 +47,7 @@ A [Node](https://godoc.org/github.com/vectaport/flowgraph#Node) is a struct that
 ```
 // flowgraph Node                                                                                                                          
 type Node struct {
-        Id int64                   // unique id                                                                                            
+        ID int64                   // unique id                                                                                            
         Name string                // for tracing                                                                                          
         Cnt int64                  // execution count                                                                                      
         Srcs []*Edge               // upstream links                                                                                       
