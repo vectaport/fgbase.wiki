@@ -168,10 +168,10 @@ func main() {
 }
 ```
 
-The source (or input) testbench has only outputs:
+The source (or input) testbench has only outputs, has no ready function (the default requires all data and acknowledges ready), and a fire function that assigns x.Aux to the output x.Val, and toggles the Aux value on x if less than 1, otherwise increments it:
 
 ```
-func tbi_func(n *flowgraph.Node) {
+func tbiFire(n *flowgraph.Node) {
         x := n.Dsts[0]
         x.Val = x.Aux
         if (x.Aux.(int)<=1) {
@@ -184,12 +184,12 @@ func tbi_func(n *flowgraph.Node) {
 func tbi(x flowgraph.Edge) {
         node:=flowgraph.MakeNode("tbi", 
                 nil, []*flowgraph.Edge{&x},
-                nil, tbi_func)
+                nil, tbiFire)
         node.Run()
 }
 ```
 
-The destination (or output) testbench has only inputs:
+The destination (or output) testbench has only inputs and no ready or fire func.  It effectively sinks the output:
 
 ```
 func tbo(a flowgraph.Edge) {
