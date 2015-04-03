@@ -58,15 +58,16 @@ type Node struct {
 }
 ```
 
-It also has a function of type RdyTest for evaluating if a Node is ready to fire: 
+RdyFunc tests the readiness of all the incoming channels, whether data or acknowledge (request). FireFunc does one unit of work for the Node when ready.
+
 ```
 type RdyTest func(*Node) bool
+type FireNode func(*Node)
 ```
-If RdyFunc is nil the default is to check that all upstream input and downstream requests have happened before firing.
 
 Finally it has a slice of [reflect.SelectCase](https://godoc.org/reflect#SelectCase) that is used by [Select](https://godoc.org/github.com/vectaport/flowgraph#Select) to read data and requests without blocking or polling.
 
-[MakeNode](https://godoc.org/github.com/vectaport/flowgraph#MakeNode) initializes the Node structure with a slice for source (or upstream) Edge's and another for destination (or downstream) Edge's.
+[MakeNode](https://godoc.org/github.com/vectaport/flowgraph#MakeNode) initializes the Node structure with a slice for source (or upstream) Edge's and another for destination (or downstream) Edge's, along with the ready and fire functions.
 
 ```
 func MakeNode(
@@ -76,12 +77,6 @@ func MakeNode(
         fire FireNode) Node
 ```
 
-Optional functions check for readiness to fire, then firing:
-
-```
-type RdyTest func(*Node) bool
-type FireNode func(*Node)
-```
 
 ## Example
 
