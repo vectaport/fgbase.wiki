@@ -19,7 +19,7 @@ type Edge struct {
         // values unique to upstream and downstream Node                                                                                   
         Val Datum     	  // generic data                                                                                                  
         Rdy bool      	  // readiness of I/O  
-        Nack bool         // set true to inhibit asking
+        Nack bool         // set true to inhibit acking
         Aux Datum         // auxiliary empty interface to hold state                                                                                     
 
 }
