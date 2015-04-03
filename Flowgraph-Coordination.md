@@ -80,12 +80,29 @@ func MakeNode(
 
 ## Example
 
+FuncSteerv is a groutine that reads uses a first input (a) to steer a second input (b) one of two ways.  If b evaluates to a numeric zero value or false the output is sent to x, otherwise it is sent to y.  The functionality is documented with some Go-like pseudo-code:
+
 ```
-// FuncSteerv steers the second value by the first (if !a { x = b } else { y = b }).                                                      
+// FuncSteerv steers the second value by the first
+// (if a==0 { x = b } else { y = b }).                                                      
 func FuncSteerv(a, b, x, y Edge) {
 
         node := MakeNode("steerv", []*Edge{&a, &b}, []*Edge{&x, &y}, steervRdy, steervFire)
         node.Run()
 
+}
+```
+
+The data values to be read from &a and &b and written to either &x and &y are empty interfaces that can be any value.  steervRdy test for the readiness of the entire node:
+
+```
+func steervRdy (n *Node) bool {
+        if n.Srcs[0].Rdy&&n.Srcs[1].Rdy {
+                if ZeroTest(n.Srcs[0].Val) {
+                        return n.Dsts[0].Rdy
+                }
+                return n.Dsts[1].Rdy
+        }
+        return false
 }
 ```
