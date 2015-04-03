@@ -130,12 +130,12 @@ Run brings the Node to life with an infinite for loop that checks whether to fir
 ```
 // Run is an event loop that runs forever.                                                                                                
 func (n *Node) Run() {
-	for {
+        for {
                 if(n.RdyAll()) {
                         n.Fire()
                         n.SendAll()
                 }
-		n.RecvOne()
+                n.RecvOne()
 	}
 }
 ```
