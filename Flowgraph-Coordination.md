@@ -182,7 +182,9 @@ func tbi_func(n *flowgraph.Node) {
 }
 
 func tbi(x flowgraph.Edge) {
-        node:=flowgraph.MakeNode("tbi", nil, []*flowgraph.Edge{&x}, nil, tbi_func)
+        node:=flowgraph.MakeNode("tbi", 
+                nil, []*flowgraph.Edge{&x},
+                nil, tbi_func)
         node.Run()
 }
 ```
@@ -191,7 +193,9 @@ The destination (or output) testbench has only inputs:
 
 ```
 func tbo(a flowgraph.Edge) {
-        node:=flowgraph.MakeNode("tbo", []*flowgraph.Edge{&a}, nil, nil, nil)
+        node:=flowgraph.MakeNode("tbo", 
+                []*flowgraph.Edge{&a}, nil, 
+                nil, nil)
         node.Run()
 }
 ```
