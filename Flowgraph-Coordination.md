@@ -145,8 +145,8 @@ A flowgraph is constructed in the main function by launching all the nodes of a 
 ```
 func main() {
 
-	flowgraph.Debug = false
-	flowgraph.Indent = false
+        flowgraph.Debug = false
+        flowgraph.Indent = false
 
         e0 := flowgraph.MakeEdge("e0",nil)
         e1 := flowgraph.MakeEdge("e1",nil)
