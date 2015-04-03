@@ -52,7 +52,8 @@ type Node struct {
         Cnt int64                  // execution count                                                                                      
         Srcs []*Edge               // upstream links                                                                                       
         Dsts []*Edge               // downstream links                                                                                     
-        RdyFunc RdyTest            // func to test Edge readiness                                                                          
+        RdyFunc RdyTest            // func to test Edge readiness 
+        FireFunc FireNode          // func to fire Node execution                                                 
         Cases []reflect.SelectCase // select cases to read from Edge's                                                                     
 }
 ```
