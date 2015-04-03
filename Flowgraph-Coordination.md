@@ -29,12 +29,12 @@ type Edge struct {
 
 [MakeEdge](https://godoc.org/github.com/vectaport/flowgraph#MakeEdge) initializes the Edge structure with an optional value to initialize data flow:
 
-`func MakeEdge(name string, init_val Datum) Edge`
+`func MakeEdge(name string, initVal Datum) Edge`
 
 There are also make routines for Edge's that will only be connected on one end (a dangling edge).  If the upstream end is disconnected it repeatedly supplies a constant value as input to the Node.  If the downstream end is disconnected it continuously sinks any output value:
 
 ```
-func MakeConstEdge(name string, init_val Datum) Edge
+func MakeConstEdge(name string, initVal Datum) Edge
 func MakeSinkEdge(name string) Edge
 ```
 
@@ -70,33 +70,6 @@ Finally it has a slice of [reflect.SelectCase](https://godoc.org/reflect#SelectC
 ## Example
 
 ```
-// Addition goroutine                                                                                                                      
-func FuncAdd(a, b, x Edge) {
 
-        node := MakeNode("add", []*Edge{&a, &b}, []*Edge{&x}, nil)
-
-        for {
-                if node.Rdy() {
-
-                        atmp,btmp,same := Promote(a.Val, b.Val)
-
-                        if(!same) {
-                                _,nm,ln,_ := runtime.Caller(0)
-	                        x.Val = errors.New(fmt.Sprintf("%s:%d (node.Id %d)  incompatible type for add operation (%v,%v)", nm, ln, \
-node.Id, reflect.TypeOf(a), reflect.TypeOf(b)))
-                        } else {
-                                x.Val = func_add(atmp, btmp)
-                        }
-
-                        node.TraceVals()
-
-                        x.SendData()
-			a.SendAck()
-                        b.SendAck()
-                }
-
-		node.Select()
-	}
-}
 ```
 
