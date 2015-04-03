@@ -167,3 +167,31 @@ func main() {
 
 }
 ```
+
+The source (or input) testbench has only outputs:
+
+```
+func tbi_func(n *flowgraph.Node) {
+        x := n.Dsts[0]
+        x.Val = x.Aux
+        if (x.Aux.(int)<=1) {
+                x.Aux = (x.Aux.(int) + 1)%2
+        } else {
+                x.Aux = x.Aux.(int) + 1
+        }
+}
+
+func tbi(x flowgraph.Edge) {
+        node:=flowgraph.MakeNode("tbi", nil, []*flowgraph.Edge{&x}, nil, tbi_func)
+        node.Run()
+}
+```
+
+The destination (or output) testbench has only inputs:
+
+```
+func tbo(a flowgraph.Edge) {
+	node:=flowgraph.MakeNode("tbo", []*flowgraph.Edge{&a}, nil, nil, nil)
+        node.Run()
+}
+```
