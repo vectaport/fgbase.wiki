@@ -1,4 +1,4 @@
-The flowgraph package adds a layer of ready-send coordination on top of the existing support for concurrency in Golang.  The benefits are scaleable distributed system construction where race conditions can be avoided (or accepted via arbitration). 
+The flowgraph package adds a layer of ready-send coordination on top of the existing support for concurrency in Golang.  The benefits are scaleable distributed systems where unintentional race conditions can be avoided by construction. 
 
 A flowgraph is made up of [Node](https://godoc.org/github.com/vectaport/flowgraph#Node)'s linked by [Edge](https://godoc.org/github.com/vectaport/flowgraph#Edge)'s. In a running flowgraph, every Node waits for a complete set of data from upstream and a complete set of acknowledges or requests from downstream before executing a predefined function and sending the resultant data downstream and requests for the next data upstream.
 
