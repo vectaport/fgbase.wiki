@@ -65,7 +65,14 @@ Finally it has a slice of [reflect.SelectCase](https://godoc.org/reflect#SelectC
 
 [MakeNode](https://godoc.org/github.com/vectaport/flowgraph#MakeNode) initializes the Node structure with a slice for source (or upstream) Edge's and another for destination (or downstream) Edge's.
 
-`func MakeNode(name string, srcs, dsts []*Edge, ready RdyTest) Node `
+`func MakeNode(name string, srcs, dsts []*Edge, ready RdyTest, fire FireNode) Node `
+
+Optional functions check for readiness to fire, then firing:
+
+```
+type RdyTest func(*Node) bool
+type FireNode func(*Node)
+```
 
 ## Example
 
