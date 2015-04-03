@@ -124,3 +124,19 @@ func steervFire (n *Node) {
         }
 }
 ```
+
+Run brings the Node to life with an infinite for loop that checks whether to fire (which writes output channels with data and acknowledges) and then reads responses (from input channels for both data and acknowledges):
+
+```
+// Run is an event loop that runs forever.                                                                                                
+func (n *Node) Run() {
+	for {
+                if(n.RdyAll()) {
+                        n.Fire()
+			n.SendAll()
+                }
+
+		n.RecvOne()
+	}
+}
+```
