@@ -136,6 +136,6 @@ func (n *Node) Run() {
                         n.SendAll()
                 }
                 n.RecvOne()
-	}
+        }
 }
 ```
