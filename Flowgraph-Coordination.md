@@ -81,5 +81,11 @@ func MakeNode(
 ## Example
 
 ```
+// FuncSteerv steers the second value by the first (if !a { x = b } else { y = b }).                                                      
+func FuncSteerv(a, b, x, y Edge) {
 
+        node := MakeNode("steerv", []*Edge{&a, &b}, []*Edge{&x, &y}, steervRdy, steervFire)
+        node.Run()
+
+}
 ```
