@@ -140,7 +140,7 @@ func (n *Node) Run() {
 }
 ```
 
-A flowgraph is constructed in the main function by launching all the nodes of a flowgraph as coroutines:
+A flowgraph is constructed in the main function by making all the edges first, then launching all the nodes of a flowgraph as goroutines passing the edges as arguments:
 
 ```
 func main() {
@@ -153,7 +153,7 @@ func main() {
         e2 := flowgraph.MakeEdge("e2",nil)
         e3 := flowgraph.MakeEdge("e3",nil)
 
-        // initialize different state in auto-produce test benches (ti)
+        // initialize different state in the two source testbenches (tbi)
         e0.Aux = 0  
         e1.Aux = 1000
 
