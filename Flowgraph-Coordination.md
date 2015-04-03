@@ -191,7 +191,7 @@ The destination (or output) testbench has only inputs:
 
 ```
 func tbo(a flowgraph.Edge) {
-	node:=flowgraph.MakeNode("tbo", []*flowgraph.Edge{&a}, nil, nil, nil)
+        node:=flowgraph.MakeNode("tbo", []*flowgraph.Edge{&a}, nil, nil, nil)
         node.Run()
 }
 ```
