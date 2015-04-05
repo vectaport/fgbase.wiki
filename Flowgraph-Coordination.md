@@ -17,7 +17,7 @@ type Edge struct {
         Ack chan bool 	  // upstream request channel                                                                                      
 
         // values unique to upstream and downstream Node                                                                                   
-        Val Datum     	  // generic data                                                                                                  
+        Val Datum     	  // generic empty interface                                                                                               
         Rdy bool      	  // readiness of I/O  
         Nack bool         // set true to inhibit acking
         Aux Datum         // auxiliary empty interface to hold state                                                                                     
