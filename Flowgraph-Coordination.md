@@ -205,42 +205,40 @@ The result when run is log that traces the execution of each node:
 ```
 tbi(0:0) :e0=int(0)
 tbi(1:0) :e1=int(1000)
-steerv(2:0) e0=0,e1=1000:e2=int(1000),e3={}
-tbi(1:1) :e1=int(1001)
+steerv(2:0) e0=int(0),e1=int(1000):e2=int(1000),e3={}
 tbi(0:1) :e0=int(1)
-steerv(2:1) e0=1,e1=1001:e2={},e3=int(1001)
-tbo(3:0) e2=1000:
+tbi(1:1) :e1=int(1001)
+tbo(3:0) e2=int(1000):
+steerv(2:1) e0=int(1),e1=int(1001):e2={},e3=int(1001)
 tbi(0:2) :e0=int(0)
 tbi(1:2) :e1=int(1002)
-tbo(4:0) e3=1001:
-steerv(2:2) e0=0,e1=1002:e2=int(1002),e3={}
-tbi(0:3) :e0=int(1)
+tbo(4:0) e3=int(1001):
+steerv(2:2) e0=int(0),e1=int(1002):e2=int(1002),e3={}
 tbi(1:3) :e1=int(1003)
-tbo(3:1) e2=1002:
-steerv(2:3) e0=1,e1=1003:e2={},e3=int(1003)
-tbi(1:4) :e1=int(1004)
+tbi(0:3) :e0=int(1)
+steerv(2:3) e0=int(1),e1=int(1003):e2={},e3=int(1003)
+tbo(3:1) e2=int(1002):
 tbi(0:4) :e0=int(0)
-steerv(2:4) e0=0,e1=1004:e2=int(1004),e3={}
-tbo(4:1) e3=1003:
+tbi(1:4) :e1=int(1004)
+tbo(4:1) e3=int(1003):
+steerv(2:4) e0=int(0),e1=int(1004):e2=int(1004),e3={}
 tbi(0:5) :e0=int(1)
 tbi(1:5) :e1=int(1005)
-tbo(3:2) e2=1004:
-steerv(2:5) e0=1,e1=1005:e2={},e3=int(1005)
-tbi(0:6) :e0=int(0)
+tbo(3:2) e2=int(1004):
+steerv(2:5) e0=int(1),e1=int(1005):e2={},e3=int(1005)
 tbi(1:6) :e1=int(1006)
-tbo(4:2) e3=1005:
-steerv(2:6) e0=0,e1=1006:e2=int(1006),e3={}
-tbi(1:7) :e1=int(1007)
+tbi(0:6) :e0=int(0)
+steerv(2:6) e0=int(0),e1=int(1006):e2=int(1006),e3={}
+tbo(4:2) e3=int(1005):
 tbi(0:7) :e0=int(1)
-steerv(2:7) e0=1,e1=1007:e2={},e3=int(1007)
-tbo(3:3) e2=1006:
+tbi(1:7) :e1=int(1007)
+tbo(3:3) e2=int(1006):
+steerv(2:7) e0=int(1),e1=int(1007):e2={},e3=int(1007)
 tbi(0:8) :e0=int(0)
 ...
 ```
 
-Each log entry has this form: 
-
-`steerv(2:5) e0=int(1),e1=int(1005):e2={},e3=int(1005)`
+Each log entry (i.e. `steerv(2:5) e0=int(1),e1=int(1005):e2={},e3=int(1005)`) has this form:
 
 nodename(nodeid:execcnt) [srclist]:[dstlist]
 
