@@ -200,7 +200,7 @@ func tbo(a flowgraph.Edge) {
 }
 ```
 
-The result when run is log that traces the execution of each node:
+The result when run is a log that traces the execution of each node:
 
 ```
 tbi(0:0) :e0=int(0)
