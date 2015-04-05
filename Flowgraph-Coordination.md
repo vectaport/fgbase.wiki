@@ -238,7 +238,9 @@ tbi(0:8) :e0=int(0)
 ...
 ```
 
-Each log entry (i.e. `steerv(2:5) e0=int(1),e1=int(1005):e2={},e3=int(1005)`) has this form:
+`steerv(2:5) e0=int(1),e1=int(1005):e2={},e3=int(1005)`
+
+Each log entry has the form:
 
 nodename(nodeid:execcnt) [srclist]:[dstlist]
 
