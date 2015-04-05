@@ -80,7 +80,7 @@ func MakeNode(
 
 ## Example
 
-FuncSteerv is a goroutine that reads uses a first input (a) to steer a second input (b) one of two ways.  If b evaluates to a numeric zero value or false the output is sent to x, otherwise it is sent to y.  The functionality is documented with some Go-like pseudo-code:
+FuncSteerv is a goroutine that uses a first input (a) to steer a second input (b) one of two ways.  If b evaluates to a numeric zero value or false the output is sent to x, otherwise it is sent to y.  The functionality is documented with some Go-like pseudo-code:
 
 ```
 // FuncSteerv steers the second value by the first
