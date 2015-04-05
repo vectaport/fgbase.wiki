@@ -237,3 +237,9 @@ tbo(3:3) e2=1006:
 tbi(0:8) :e0=int(0)
 ...
 ```
+
+Each log entry has this form: 
+
+`steerv(2:5) e0=1,e1=1005:e2={},e3=int(1005)`
+
+nodename(nodeid:execcnt) srclist:dstlist
