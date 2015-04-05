@@ -140,7 +140,7 @@ func (n *Node) Run() {
 }
 ```
 
-A flowgraph is constructed in the main function by making all the edges first, then launching all the nodes of a flowgraph as goroutines passing the edges as arguments:
+A flowgraph is constructed in the main function by making all the edges first, then launching all the nodes of a flowgraph as goroutines, passing the edges as arguments:
 
 ```
 func main() {
