@@ -125,23 +125,23 @@ The test bench for [FuncDst](https://godoc.org/github.com/vectaport/flowgraph#Fu
 ```
 func main() {
 
-	flowgraph.TraceLevel = flowgraph.V
-	flowgraph.TraceIndent = false
+        flowgraph.TraceLevel = flowgraph.V
+        flowgraph.TraceIndent = false
 
-	time.Sleep(1*time.Second)
-	conn, err := net.Dial("tcp", "localhost:37777")
-	if err != nil {
-		flowgraph.StderrLog.Printf("%v\n", err)
-		return
-	}
+        time.Sleep(1*time.Second)
+        conn, err := net.Dial("tcp", "localhost:37777")
+        if err != nil {
+                flowgraph.StderrLog.Printf("%v\n", err)
+                return
+        }
 
-	e0 := flowgraph.MakeEdge("e0",nil)
+        e0 := flowgraph.MakeEdge("e0",nil)
 
-	go tbi(e0)
-	go flowgraph.FuncDst(e0, conn)
+        go tbi(e0)
+        go flowgraph.FuncDst(e0, conn)
 
-	time.Sleep(2*time.Second)
-	flowgraph.StdoutLog.Printf("\n")
+        time.Sleep(2*time.Second)
+        flowgraph.StdoutLog.Printf("\n")
 
 }
 ```
