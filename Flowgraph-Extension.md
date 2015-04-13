@@ -143,3 +143,5 @@ func main() {
 
 }
 ```
+
+For the full example see the _tbsrcdst_ Makefile target in the github.com/vectaport/flowgraph_test.
