@@ -88,7 +88,7 @@ type irw struct {
 }
 ```
 
-Every read and write over the network connection will block until the goroutine on the other end does a matching write or read.  But whether FuncSrc or FuncDst has to wait, the normal cycling through read/fire/write is preserved for each.
+Every read and write over the network connection will block until the goroutine on the other end does a matching write or read.  But whether FuncSrc or FuncDst has to wait, the normal cycling through read/fire/write is preserved for each. And because each is an independent goroutine, there is no blocking of other goroutines waiting for a two-way socket (other than waiting for data or acks to flow).
 
 The test bench for [FuncSrc](https://godoc.org/github.com/vectaport/flowgraph#FuncSrc) creates a listener and accepts a remote connection:
 
