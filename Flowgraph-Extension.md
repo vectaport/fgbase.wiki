@@ -1,4 +1,6 @@
-The flowgraph model of computation is extendable over sockets with some sort of ready-send protocol.  A simple one is the reading (or writing) of a new-line terminated string from (or to) a two-way socket, followed by the writing (or reading) of a single new-line character ("\n").  [FuncSrc](https://godoc.org/github.com/vectaport/flowgraph#FuncSrc) is a flowgraph primitive for this:
+The flowgraph model of computation is extendable over sockets with some sort of ready-send protocol.  A simple one is the reading (or writing) of a new-line terminated string from (or to) a two-way socket, followed by the writing (or reading) of a single new-line character ("\n").  
+
+[FuncSrc](https://godoc.org/github.com/vectaport/flowgraph#FuncSrc) is a flowgraph primitive for the upstream end of any two-way [io.ReadWriter](http://golang.org/pkg/io/#ReadWriter) (which includes [net.Conn](http://golang.org/pkg/net/#Conn)):
 
 ```
 // FuncSrc reads a data value and writes a '\n' acknowledgement.
