@@ -88,7 +88,7 @@ type irw struct {
 }
 ```
 
-The test bench for FuncSrc:
+The test bench for [FuncSrc](https://godoc.org/github.com/vectaport/flowgraph#FuncSrc) creates and accepts a connection on a listener first:
 
 ```
 func main() {
