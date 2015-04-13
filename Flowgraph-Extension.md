@@ -44,7 +44,7 @@ func srcFire (n *Node) {
 }
 ```
 
-In other flowgraph primitives all inputs (data and acks) are read before using the NodeFire func, and all outputs are written afterwards.  In FuncSrc one more data input is read to start the firing, and the first ack is written to finish it.
+In other flowgraph primitives all inputs (data and acks) are read before using the NodeFire func, and all outputs are written afterwards.  In FuncSrc one more data input is read to start the firing, and the first ack is written to finish it.  Each will block until the IO is completed with the remote connection, but no deadlock will occur because no write will happen until it is known the other end is ready to read, and visa versa.
 
 [FuncDst](https://godoc.org/github.com/vectaport/flowgraph#FuncDst) preserves this order of read before write in the dstFire func of type NodeFire:
 ```
