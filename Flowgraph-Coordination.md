@@ -109,7 +109,7 @@ func steervRdy (n *Node) bool {
 }
 ```
 
-steervFire prepares for new data and acknowledges to transmit:
+steervFire prepares to transmit data on the chosen output, and suppress it on the other:
 
 ```
 func steervFire (n *Node) {
@@ -119,8 +119,10 @@ func steervFire (n *Node) {
         y := n.Dsts[1]
         if (ZeroTest(a.Val)) {
                 x.Val = b.Val
+                y.NoOut = true
         } else {
                 y.Val = b.Val
+                x.NoOut = true
         }
 }
 ```
