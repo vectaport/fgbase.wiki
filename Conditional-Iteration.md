@@ -12,7 +12,7 @@ func main() {
         e3 := flowgraph.MakeEdge("e3",nil)
         e4 := flowgraph.MakeEdge("e4",nil)
         e5 := flowgraph.MakeEdge("e5",int(0))
-	e6 := flowgraph.MakeEdge("e6",nil)
+        e6 := flowgraph.MakeEdge("e6",nil)
 
         go tbi(e0)
         go flowgraph.FuncRdy(e0, e5, e1)
