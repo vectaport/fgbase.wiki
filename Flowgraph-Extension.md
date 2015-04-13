@@ -15,7 +15,7 @@ func FuncSrc(x Edge, rw io.ReadWriter) {
 }
 ```
 
-The eventual [bufio.ReadWriter](http://golang.org/pkg/bufio/#ReadWriter) is stored in the [Edge](https://godoc.org/github.com/vectaport/flowgraph#Edge) Aux empty interface and used in the [NodeFire](https://godoc.org/github.com/vectaport/flowgraph#NodeFire) func:
+The eventual [bufio.ReadWriter](http://golang.org/pkg/bufio/#ReadWriter) is stored in the [Edge](https://godoc.org/github.com/vectaport/flowgraph#Edge) Aux empty interface and used in the [NodeFire](https://godoc.org/github.com/vectaport/flowgraph#NodeFire) type func:
 
 ```
 func srcFire (n *Node) {	 
@@ -46,8 +46,7 @@ func srcFire (n *Node) {
 
 In other flowgraph primitives all inputs (data and acks) are read before using the NodeFire func, and all outputs are written afterwards.  In FuncSrc one more data input is read to start the firing, and the first ack is written to finish it.
 
-[FuncDst](https://godoc.org/github.com/vectaport/flowgraph#FuncDst) reverses this with its dstFire func of type NodeFire:
-
+[FuncDst](https://godoc.org/github.com/vectaport/flowgraph#FuncDst) preserves this order of read before write in the dstFire func of type NodeFire.
 ```
 func dstFire (n *Node) {	 
 	a := n.Srcs[0] 		 
@@ -77,5 +76,14 @@ func dstFire (n *Node) {
 		return
 	}
 	rw.Flush()
+}
+```
+
+However since that means an ack has to be read before any data can be written, the initial read is skipped.  This is accomplished by bundling the buffo.ReadWriter stored in Edge.Aux with an Initialization flag:
+
+```
+type irw struct {
+        Initialized bool
+        RW *bufio.ReadWriter
 }
 ```
