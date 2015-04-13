@@ -52,8 +52,8 @@ type Node struct {
         Cnt int64                  // execution count                                                                                      
         Srcs []*Edge               // upstream links                                                                                       
         Dsts []*Edge               // downstream links                                                                                     
-        RdyFunc RdyTest            // func to test Edge readiness 
-        FireFunc FireNode          // func to fire Node execution                                                 
+        RdyFunc NodeRdy            // func to test Edge readiness 
+        FireFunc NodeFire          // func to fire Node execution                                                 
         Cases []reflect.SelectCase // select cases to read from Edge's                                                                     
 }
 ```
@@ -61,8 +61,8 @@ type Node struct {
 RdyFunc tests the readiness of all the incoming channels, whether data or acknowledge (request). FireFunc does one unit of work for the Node when ready.
 
 ```
-type RdyTest func(*Node) bool
-type FireNode func(*Node)
+type NodeRdy func(*Node) bool
+type NodeFire func(*Node)
 ```
 
 Finally it has a slice of [reflect.SelectCase](https://godoc.org/reflect#SelectCase) that is used by [Select](https://godoc.org/github.com/vectaport/flowgraph#Select) to read data and requests without blocking or polling.
@@ -73,8 +73,8 @@ Finally it has a slice of [reflect.SelectCase](https://godoc.org/reflect#SelectC
 func MakeNode(
         name string, 
         srcs, dsts []*Edge, 
-        ready RdyTest, 
-        fire FireNode) Node
+        ready NodeRdy, 
+        fire NodeFire) Node
 ```
 
 
