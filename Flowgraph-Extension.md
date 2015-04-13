@@ -15,7 +15,31 @@ func FuncSrc(x Edge, rw io.ReadWriter) {
 }
 ```
 
-The eventual bufio.ReadWriter is stored in the [Edge](https://godoc.org/github.com/vectaport/flowgraph#Edge)'s Aux empty interface and used in the [NodeFire](https://godoc.org/github.com/vectaport/flowgraph#NodeFire) func:
+The eventual bufio.ReadWriter is stored in the [Edge](https://godoc.org/github.com/vectaport/flowgraph#Edge) Aux empty interface and used in the [NodeFire](https://godoc.org/github.com/vectaport/flowgraph#NodeFire) func:
 
 ```
+func srcFire (n *Node) {	 
+	x := n.Dsts[0] 		 
+	rw := x.Aux.(*bufio.ReadWriter)
+	var err error
+
+	// read data string from io.Reader
+	x.Val, err = rw.ReadString('\n')
+	if err != nil {
+		n.Errorf("%v", err)
+		close(x.Data)
+		x.Data = nil
+		return
+	}
+
+	// write ack thru io.Writer
+	_, err = rw.WriteString("\n")
+	if err != nil {
+		n.Errorf("%v", err)
+		close(x.Data)
+		x.Data = nil
+		return
+	}
+	rw.Flush()
+}
 ```
