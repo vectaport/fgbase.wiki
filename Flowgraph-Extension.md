@@ -6,11 +6,11 @@ The flowgraph model of computation is extendable over sockets with some sort of 
 // FuncSrc reads a data value and writes a '\n' acknowledgement.
 func FuncSrc(x Edge, rw io.ReadWriter) {
 
-	node := MakeNode("src", nil, []*Edge{&x}, nil, srcFire)
-	reader := bufio.NewReader(rw)
-	writer := bufio.NewWriter(rw)
-	x.Aux = bufio.NewReadWriter(reader, writer)
-	node.Run()
+        node := MakeNode("src", nil, []*Edge{&x}, nil, srcFire)
+        reader := bufio.NewReader(rw)
+        writer := bufio.NewWriter(rw)
+        x.Aux = bufio.NewReadWriter(reader, writer)
+        node.Run()
 	
 }
 ```
@@ -19,28 +19,28 @@ The eventual [bufio.ReadWriter](http://golang.org/pkg/bufio/#ReadWriter) is stor
 
 ```
 func srcFire (n *Node) {	 
-	x := n.Dsts[0] 		 
-	rw := x.Aux.(*bufio.ReadWriter)
-	var err error
+        x := n.Dsts[0] 		 
+        rw := x.Aux.(*bufio.ReadWriter)
+        var err error
 
-	// read data string
-	x.Val, err = rw.ReadString('\n')
-	if err != nil {
-		n.Errorf("%v", err)
-		close(x.Data)
-		x.Data = nil
-		return
-	}
+        // read data string
+        x.Val, err = rw.ReadString('\n')
+        if err != nil {
+                n.Errorf("%v", err)
+                close(x.Data)
+                x.Data = nil
+                return
+        }
 
-	// write ack
-	_, err = rw.WriteString("\n")
-	if err != nil {
-		n.Errorf("%v", err)
-		close(x.Data)
-		x.Data = nil
-		return
-	}
-	rw.Flush()
+        // write ack
+        _, err = rw.WriteString("\n")
+        if err != nil {
+                n.Errorf("%v", err)
+                close(x.Data)
+                x.Data = nil
+                return
+        }
+        rw.Flush()
 }
 ```
 
