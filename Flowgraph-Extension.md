@@ -88,7 +88,7 @@ type irw struct {
 }
 ```
 
-The test bench for [FuncSrc](https://godoc.org/github.com/vectaport/flowgraph#FuncSrc) creates and accepts a connection on a listener first:
+The test bench for [FuncSrc](https://godoc.org/github.com/vectaport/flowgraph#FuncSrc) creates a listener and accepts a remote connection:
 
 ```
 func main() {
@@ -111,6 +111,32 @@ func main() {
 
 	go flowgraph.FuncSrc(e0, conn)
 	go tbo(e0)
+
+	time.Sleep(2*time.Second)
+	flowgraph.StdoutLog.Printf("\n")
+
+}
+```
+
+The test bench for [FuncDst](https://godoc.org/github.com/vectaport/flowgraph#FuncDst) reaches out to establish a remote connection:
+
+```
+func main() {
+
+	flowgraph.TraceLevel = flowgraph.V
+	flowgraph.TraceIndent = false
+
+	time.Sleep(1*time.Second)
+	conn, err := net.Dial("tcp", "localhost:37777")
+	if err != nil {
+		flowgraph.StderrLog.Printf("%v\n", err)
+		return
+	}
+
+	e0 := flowgraph.MakeEdge("e0",nil)
+
+	go tbi(e0)
+	go flowgraph.FuncDst(e0, conn)
 
 	time.Sleep(2*time.Second)
 	flowgraph.StdoutLog.Printf("\n")
