@@ -79,11 +79,41 @@ func dstFire (n *Node) {
 }
 ```
 
-However since that means an ack has to be read before any data can be written, the initial read needs to be skipped.  This is accomplished by bundling the buffo.ReadWriter stored in Edge.Aux with an Initialization flag:
+However since that means an ack has to be read before any data can be written, the initial read needs to be skipped.  This is accomplished by bundling the buffo.ReadWriter stored in Edge.Aux with an Initialization flag set true after the first time:
 
 ```
 type irw struct {
         Initialized bool
         RW *bufio.ReadWriter
+}
+```
+
+The test bench for FuncSrc:
+
+```
+func main() {
+
+	flowgraph.TraceLevel = flowgraph.V
+	flowgraph.TraceIndent = false
+
+	ln, err := net.Listen("tcp", "localhost:37777")
+	if err != nil {
+		flowgraph.StderrLog.Printf("%v\n", err)
+		return
+	}
+	conn, err := ln.Accept()
+	if err != nil {
+		flowgraph.StderrLog.Printf("%v\n", err)
+		return
+	}
+
+	e0 := flowgraph.MakeEdge("e0",nil)
+
+	go flowgraph.FuncSrc(e0, conn)
+	go tbo(e0)
+
+	time.Sleep(2*time.Second)
+	flowgraph.StdoutLog.Printf("\n")
+
 }
 ```
