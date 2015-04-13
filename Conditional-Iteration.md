@@ -1,4 +1,4 @@
-This is a conditional iterator that counts down to zero before exiting:
+This is a conditional iterator that counts down to zero before starting over:
 
 ```
 func main() {
