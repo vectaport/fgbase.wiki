@@ -44,7 +44,7 @@ func srcFire (n *Node) {
 }
 ```
 
-In other flowgraph primitives all inputs (data and acks) are read before using the NodeFire func, and all outputs are written afterwards.  In FuncSrc one more data input is read to start the firing, and the first ack is written to finish it.  Each will block until the IO is completed with the remote connection, but no deadlock will occur because no write will happen until it is known the other end is ready to read, and visa versa.
+In other flowgraph primitives all inputs (data and acks) are read before using the NodeFire func, and all outputs are written afterwards.  In FuncSrc one more data input is read to start the firing, and the first ack is written to finish it.  
 
 [FuncDst](https://godoc.org/github.com/vectaport/flowgraph#FuncDst) preserves this order of read before write in the dstFire func of type NodeFire:
 ```
@@ -87,6 +87,8 @@ type irw struct {
         RW *bufio.ReadWriter
 }
 ```
+
+Every read and write over the network connection will block until the goroutine on the other end does a matching write or read.  But whether FuncSrc or FuncDst has to wait, the normal cycling through read/fire/write is preserved for each.
 
 The test bench for [FuncSrc](https://godoc.org/github.com/vectaport/flowgraph#FuncSrc) creates a listener and accepts a remote connection:
 
