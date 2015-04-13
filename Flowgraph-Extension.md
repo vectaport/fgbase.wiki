@@ -46,7 +46,7 @@ func srcFire (n *Node) {
 
 In other flowgraph primitives all inputs (data and acks) are read before using the NodeFire func, and all outputs are written afterwards.  In FuncSrc one more data input is read to start the firing, and the first ack is written to finish it.
 
-[FuncDst](https://godoc.org/github.com/vectaport/flowgraph#FuncDst) preserves this order of read before write in the dstFire func of type NodeFire.
+[FuncDst](https://godoc.org/github.com/vectaport/flowgraph#FuncDst) preserves this order of read before write in the dstFire func of type NodeFire:
 ```
 func dstFire (n *Node) {	 
 	a := n.Srcs[0] 		 
@@ -79,7 +79,7 @@ func dstFire (n *Node) {
 }
 ```
 
-However since that means an ack has to be read before any data can be written, the initial read needs to be skipped.  This is accomplished by bundling the buffo.ReadWriter stored in Edge.Aux with an Initialization flag set true after the first time:
+However since that means an ack would be read before any data can be written, the initial read needs to be skipped.  This is accomplished by bundling the buffo.ReadWriter stored in Edge.Aux with an Initialization flag set true after the first time:
 
 ```
 type irw struct {
