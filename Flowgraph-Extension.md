@@ -95,27 +95,27 @@ The test bench for [FuncSrc](https://godoc.org/github.com/vectaport/flowgraph#Fu
 ```
 func main() {
 
-	flowgraph.TraceLevel = flowgraph.V
-	flowgraph.TraceIndent = false
+        flowgraph.TraceLevel = flowgraph.V
+        flowgraph.TraceIndent = false
 
-	ln, err := net.Listen("tcp", "localhost:37777")
-	if err != nil {
-		flowgraph.StderrLog.Printf("%v\n", err)
-		return
-	}
-	conn, err := ln.Accept()
-	if err != nil {
-		flowgraph.StderrLog.Printf("%v\n", err)
-		return
-	}
+        ln, err := net.Listen("tcp", "localhost:37777")
+        if err != nil {
+                flowgraph.StderrLog.Printf("%v\n", err)
+                return
+        }
+        conn, err := ln.Accept()
+        if err != nil {
+                flowgraph.StderrLog.Printf("%v\n", err)
+                return
+        }
 
-	e0 := flowgraph.MakeEdge("e0",nil)
+        e0 := flowgraph.MakeEdge("e0",nil)
 
-	go flowgraph.FuncSrc(e0, conn)
-	go tbo(e0)
+        go flowgraph.FuncSrc(e0, conn)
+        go tbo(e0)
 
-	time.Sleep(2*time.Second)
-	flowgraph.StdoutLog.Printf("\n")
+        time.Sleep(2*time.Second)
+        flowgraph.StdoutLog.Printf("\n")
 
 }
 ```
