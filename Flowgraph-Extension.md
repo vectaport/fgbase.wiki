@@ -14,3 +14,8 @@ func FuncSrc(x Edge, rw io.ReadWriter) {
 	
 }
 ```
+
+The eventual bufio.ReadWriter is stored in the Edge's Aux empty interface and used in the [NodeFire](https://godoc.org/github.com/vectaport/flowgraph#NodeFire) func:
+
+```
+```
