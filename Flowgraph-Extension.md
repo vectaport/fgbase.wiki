@@ -43,3 +43,11 @@ func srcFire (n *Node) {
 	rw.Flush()
 }
 ```
+
+In other flowgraph primitives all inputs (data and acks) are read before using the NodeFire func, and all outputs are written afterwards.  In FuncSrc one more data input is read to start the firing, and the first ack is written to finish it.
+
+FuncDst[FuncSrc](https://godoc.org/github.com/vectaport/flowgraph#FuncSrc) reverses this with its dstFire func of type NodeFire:
+
+```
+
+```
