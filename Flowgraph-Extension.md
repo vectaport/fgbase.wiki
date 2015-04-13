@@ -49,33 +49,33 @@ In other flowgraph primitives all inputs (data and acks) are read before using t
 [FuncDst](https://godoc.org/github.com/vectaport/flowgraph#FuncDst) preserves this order of read before write in the dstFire func of type NodeFire:
 ```
 func dstFire (n *Node) {	 
-	a := n.Srcs[0] 		 
-	s := a.Aux.(*irw)
-	rw := s.RW
-	var err error
+        a := n.Srcs[0] 		 
+        s := a.Aux.(*irw)
+        rw := s.RW
+        var err error
 
-	// read ack
-	if s.Initialized  {
-		_, err = rw.ReadString('\n')
-		if err != nil {
-			n.Errorf("%v", err)
-			close(a.Ack)
-			a.Ack = nil
-			return
-		}
-	} else {
-		s.Initialized = true
-	}
+        // read ack
+        if s.Initialized  {
+                _, err = rw.ReadString('\n')
+                if err != nil { 
+                        n.Errorf("%v", err)
+                        close(a.Ack)
+                        a.Ack = nil
+                        return
+                }
+        } else {
+                s.Initialized = true
+        }
 	
-	// write data
-	_, err = rw.WriteString(fmt.Sprintf("%v\n", a.Val))
-	if err != nil {
-		n.Errorf("%v", err)
-		close(a.Ack)
-		a.Ack = nil
-		return
-	}
-	rw.Flush()
+        // write data
+        _, err = rw.WriteString(fmt.Sprintf("%v\n", a.Val))
+        if err != nil {
+                n.Errorf("%v", err)
+                close(a.Ack)
+                a.Ack = nil
+                return
+        }
+        rw.Flush()
 }
 ```
 
