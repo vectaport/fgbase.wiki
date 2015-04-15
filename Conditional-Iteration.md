@@ -1,6 +1,6 @@
 This is a conditional iterator that counts down to zero before starting over:
 
-![](https://github.com/vectaport/flowgraph_test/iterator2_diag.png)
+![](https://raw.githubusercontent.com/vectaport/flowgraph_test/master/iterator2_diag.png)
 
 ```
 func main() {
@@ -18,7 +18,7 @@ func main() {
 
         go tbi(e0)
         go flowgraph.FuncRdy(e0, e5, e1)
-        go flowgraph.FuncArbit(e1, e6, e2)
+        go flowgraph.FuncEither(e1, e6, e2)
         go flowgraph.FuncSub(e2, e3, e4)
         go flowgraph.FuncSteerc(e4, e5, e6)
         go flowgraph.FuncConst(e3,1)
