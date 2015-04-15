@@ -45,7 +45,7 @@ func tbi(x flowgraph.Edge) {
 }
 ```
 
-When run and grep'ed for either, the countdown is evident as the conditional iterator alternates between receiving a new countdown value (via the e1 Edge) to decrementing that value as it circulates (via the e6 Edge):
+When run and grep'ed for _either_, the countdown is evident as the conditional iterator alternates between receiving a new countdown value (via the e1 Edge) to decrementing that value as it circulates (via the e6 Edge):
 
 ```
 either(2:0) e1=int(7),e6={}:e2=int(7)
