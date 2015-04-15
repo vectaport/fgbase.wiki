@@ -32,11 +32,12 @@ In this case there is only an input test bench (tbi).  It produces random number
 
 ```
 func tbi(x flowgraph.Edge) {
-
         node := flowgraph.MakeNode(
                 "tbi", 
-                nil, []*flowgraph.Edge{&x}, 
-                nil, func(n *flowgraph.Node) { n.Dsts[0].Val = rand.Intn(15)+1 })
+                nil, []*flowgraph.Edge{&x}, // src and dst Edge's
+                nil,                        // NodeRdy func
+                func(n *flowgraph.Node) {   // NodeFire func
+                        n.Dsts[0].Val = rand.Intn(15)+1 })
 	node.Run()
 }
 ```
