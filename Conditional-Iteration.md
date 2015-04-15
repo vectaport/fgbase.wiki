@@ -27,6 +27,10 @@ func main() {
 }
 ```
 
+[FuncRdy](https://godoc.org/github.com/vectaport/flowgraph#FuncRdy) waits for two values before passing on the first.  [FuncEither](https://godoc.org/github.com/vectaport/flowgraph#FuncEither) expects a single value at a time, and does nothing to preserve the second if it shows up at the same time as the first.  [FuncArbit](https://godoc.org/github.com/vectaport/flowgraph#FuncArbit) would be the choice if two values can arrive at the same time.
+
+[FuncSteerc](https://godoc.org/github.com/vectaport/flowgraph#FuncSteerc) is a simpler version of [FuncSteerv](https://godoc.org/github.com/vectaport/flowgraph#FuncSteerv).  Instead of steering a second value to one of two destinations, it steers the condition itself.
+
 In this case there is only an input test bench (tbi).  It produces random numbers from 1 to 16.  It waits until an ack is received from downstream before generating the next random number:
 
 ```
@@ -41,9 +45,7 @@ func tbi(x flowgraph.Edge) {
 }
 ```
 
-[FuncRdy](https://godoc.org/github.com/vectaport/flowgraph#FuncRdy) waits for two values before passing on the first.  [FuncEither](https://godoc.org/github.com/vectaport/flowgraph#FuncEither) expects a single value at a time, and does nothing to preserve the second if it shows up at the same time as the first.  [FuncArbit](https://godoc.org/github.com/vectaport/flowgraph#FuncArbit) would be the choice if two values can arrive at the same time.
-
-[FuncSteerc](https://godoc.org/github.com/vectaport/flowgraph#FuncSteerc) is a simpler version of [FuncSteerv](https://godoc.org/github.com/vectaport/flowgraph#FuncSteerv).  Instead of steering a second value to one of two destinations, it steers the condition itself.
+When run and grep'ed for either, the countdown is evident as the conditional iterator alternates between receiving a new countdown value (via the e1 Edge) to decrementing that value as it circulates (via the e6 Edge):
 
 ```
 either(2:0) e1=int(7),e6={}:e2=int(7)
@@ -68,4 +70,4 @@ either(2:18) e1={},e6=int(2):e2=int(2)
 either(2:19) e1={},e6=int(1):e2=int(1)
 either(2:20) e1=int(5),e6={}:e2=int(5)
 ...
-`
+```
