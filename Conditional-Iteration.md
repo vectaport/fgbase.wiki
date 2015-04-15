@@ -41,4 +41,4 @@ func tbi(x flowgraph.Edge) {
 }
 ```
 
-[FuncRdy](https://godoc.org/github.com/vectaport/flowgraph#FuncRdy)
+[FuncRdy](https://godoc.org/github.com/vectaport/flowgraph#FuncRdy) waits for two values before passing on the first.  [FuncEither](https://godoc.org/github.com/vectaport/flowgraph#FuncEither) expects a single value at a time, and does nothing to preserve the second if it shows up at the same time as the first.
