@@ -27,3 +27,14 @@ func main() {
 
 }
 ```
+
+In this case there is only an input test bench (tbi).  It produces random numbers from 1 to 16.  It waits until an ack is received from downstream before generating the next random number:
+
+```
+func tbi(x flowgraph.Edge) {
+
+        node := flowgraph.MakeNode("tbi", nil, []*flowgraph.Edge{&x}, nil,
+                func(n *flowgraph.Node) { n.Dsts[0].Val = rand.Intn(15)+1 })
+	node.Run()
+}
+```
