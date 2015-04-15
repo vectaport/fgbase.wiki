@@ -11,7 +11,7 @@ func main() {
         e0 := flowgraph.MakeEdge("e0",nil)
         e1 := flowgraph.MakeEdge("e1",nil)
         e2 := flowgraph.MakeEdge("e2",nil)
-        e3 := flowgraph.MakeEdge("e3",nil)
+        e3 := flowgraph.MakeEdgeConst("e3",1)
         e4 := flowgraph.MakeEdge("e4",nil)
         e5 := flowgraph.MakeEdge("e5",int(0))
         e6 := flowgraph.MakeEdge("e6",nil)
