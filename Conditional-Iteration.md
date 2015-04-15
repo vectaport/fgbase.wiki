@@ -6,7 +6,6 @@ This is a conditional iterator that counts down to zero before starting over:
 func main() {
 
         flowgraph.TraceLevel = flowgraph.V
-        flowgraph.TraceIndent = false
 
         e0 := flowgraph.MakeEdge("e0",nil)
         e1 := flowgraph.MakeEdge("e1",nil)
