@@ -1,5 +1,7 @@
 This is a conditional iterator that counts down to zero before starting over:
 
+![](https://github.com/vectaport/flowgraph_test/iterator2_diag.png)
+
 ```
 func main() {
 
