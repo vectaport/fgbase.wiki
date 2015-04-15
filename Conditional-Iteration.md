@@ -44,3 +44,28 @@ func tbi(x flowgraph.Edge) {
 [FuncRdy](https://godoc.org/github.com/vectaport/flowgraph#FuncRdy) waits for two values before passing on the first.  [FuncEither](https://godoc.org/github.com/vectaport/flowgraph#FuncEither) expects a single value at a time, and does nothing to preserve the second if it shows up at the same time as the first.  [FuncArbit](https://godoc.org/github.com/vectaport/flowgraph#FuncArbit) would be the choice if two values can arrive at the same time.
 
 [FuncSteerc](https://godoc.org/github.com/vectaport/flowgraph#FuncSteerc) is a simpler version of [FuncSteerv](https://godoc.org/github.com/vectaport/flowgraph#FuncSteerv).  Instead of steering a second value to one of two destinations, it steers the condition itself.
+
+```
+either(2:0) e1=int(7),e6={}:e2=int(7)
+either(2:1) e1={},e6=int(6):e2=int(6)
+either(2:2) e1={},e6=int(5):e2=int(5)
+either(2:3) e1={},e6=int(4):e2=int(4)
+either(2:4) e1={},e6=int(3):e2=int(3)
+either(2:5) e1={},e6=int(2):e2=int(2)
+either(2:6) e1={},e6=int(1):e2=int(1)
+either(2:7) e1=int(3),e6={}:e2=int(3)
+either(2:8) e1={},e6=int(2):e2=int(2)
+either(2:9) e1={},e6=int(1):e2=int(1)
+either(2:10) e1=int(2),e6={}:e2=int(2)
+either(2:11) e1={},e6=int(1):e2=int(1)
+either(2:12) e1=int(1),e6={}:e2=int(1)
+either(2:13) e1=int(7),e6={}:e2=int(7)
+either(2:14) e1={},e6=int(6):e2=int(6)
+either(2:15) e1={},e6=int(5):e2=int(5)
+either(2:16) e1={},e6=int(4):e2=int(4)
+either(2:17) e1={},e6=int(3):e2=int(3)
+either(2:18) e1={},e6=int(2):e2=int(2)
+either(2:19) e1={},e6=int(1):e2=int(1)
+either(2:20) e1=int(5),e6={}:e2=int(5)
+...
+`
