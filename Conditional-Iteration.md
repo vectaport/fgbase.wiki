@@ -40,3 +40,5 @@ func tbi(x flowgraph.Edge) {
 	node.Run()
 }
 ```
+
+[FuncRdy](https://godoc.org/github.com/vectaport/flowgraph#FuncRdy)
