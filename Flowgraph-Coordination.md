@@ -32,7 +32,7 @@ type Edge struct {
 
 `func MakeEdge(name string, initVal Datum) Edge`
 
-There are also make routines for Edge's that will only be connected on one end (a dangling edge).  If the upstream end is disconnected it repeatedly supplies a constant value as input to the Node.  If the downstream end is disconnected it continuously sinks any output value:
+There are also methods for Edge's that will only be connected on one end (a dangling edge).  If the upstream end is disconnected it repeatedly supplies a constant value as input to the Node.  If the downstream end is disconnected it continuously sinks any output value:
 
 ```
 func (e *Edge) Const(d Datum)
@@ -77,7 +77,7 @@ func MakeNode(
 
 ## Example
 
-FuncSteerv is a goroutine that uses a first input (a) to steer a second input (b) one of two ways.  If b evaluates to a numeric zero value or false the output is sent to x, otherwise it is sent to y.  The functionality is documented with some Go-like pseudo-code:
+FuncSteerv makes a Node that uses a first input (a) to steer a second input (b) one of two ways.  If b evaluates to a numeric zero value or false the output is sent to x, otherwise it is sent to y.  The functionality is documented with some Go-like pseudo-code:
 
 ```
 // FuncSteerv steers the second value by the first
@@ -129,7 +129,7 @@ func steervFire (n *Node) {
 }
 ```
 
-Run brings the Node to life with an infinite for loop that checks whether to fire (writing output channels with data and acknowledges) and then reads responses (reading input channels for data and acknowledges) until ready again:
+Run brings the Node to life with an infinite _for_ loop that checks whether to fire (writing output channels with data and acknowledges) and then reads responses (reading input channels for data and acknowledges) until ready again:
 
 ```
 // Run is an event loop that runs forever.                                                                                                
