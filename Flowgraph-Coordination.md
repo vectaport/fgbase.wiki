@@ -158,27 +158,21 @@ The MakeEdges initializes the Edge's with a call to MakeEdge, MakeNodes only ret
 ```
 func main() {
 
-        flowgraph.Debug = false
-        flowgraph.Indent = false
+        flowgraph.TraceLevel = flowgraph.V
 
-        e0 := flowgraph.MakeEdge("e0",nil)
-        e1 := flowgraph.MakeEdge("e1",nil)
-        e2 := flowgraph.MakeEdge("e2",nil)
-        e3 := flowgraph.MakeEdge("e3",nil)
+	e,n := flowgraph.MakeGraph(4,5)
 
-        // initialize different state in the two source testbenches (tbi)
-        e0.Aux = 0  
-        e1.Aux = 1000
+        // initialize different state in the two source testbenches (tbi)                                                                                           
+	e[0].Aux = 0
+	e[1].Aux = 1000
 
-        n0 := tbi(e0)
-        n1 := tbi(e1)
-        n2 := flowgraph.FuncSteerv(e0, e1, e2, e3)
-        n3 := tbo(e2)
-        n4 := tbo(e3)
+	n[0] = tbi(e[0])
+        n[1] = tbi(e[1])
+	n[2] = flowgraph.FuncSteerv(e[0], e[1], e[2], e[3])
+	n[3] = tbo(e[2])
+	n[4] = tbo(e[3])
 
-        go n0.Run()
- 
-        time.Sleep(time.Second)
+	flowgraph.RunAll(n, time.Second)
 
 }
 ```
