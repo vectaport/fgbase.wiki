@@ -153,8 +153,7 @@ func MakeGraph(sze, szn int) ([]Edge,[]Node) {
 }
 ```
 
-The Edge's are already initialized with a call to MakeEdge, the Node's are initialized in the next step.
-
+The MakeEdges initializes the Edge's with a call to MakeEdge, MakeNodes only returns a slice of  zeroed structs ready to be initialized.
 
 ```
 func main() {
@@ -267,4 +266,3 @@ So for this log entry:
 steerv is the name of the Node, it's globally unique id is 2, it has fired six times (0 thru 5), and this time its e0 input steered the e1 input (1005) to the second output (e3).  "{}" indicates an empty input or output.
 
  
-
