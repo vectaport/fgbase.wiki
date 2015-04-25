@@ -144,7 +144,17 @@ func (n *Node) Run() {
 }
 ```
 
-A flowgraph is constructed in the main function by making all the edges first, then launching all the nodes of a flowgraph as goroutines, passing the edges as arguments:
+A flowgraph is constructed in the main function by using MakeGraph to return a slice of Edge and a slice of Node.  
+
+```
+// MakeGraph returns a slice of Edge and a slice of Node.                                                                                                           
+func MakeGraph(sze, szn int) ([]Edge,[]Node) {
+        return MakeEdges(sze),MakeNodes(szn)
+}
+```
+
+The Edge's are already initialized with a call to MakeEdge, the Node's are initialized in the next step.
+
 
 ```
 func main() {
@@ -161,13 +171,15 @@ func main() {
         e0.Aux = 0  
         e1.Aux = 1000
 
-        go tbi(e0)
-        go tbi(e1)
-        go flowgraph.FuncSteerv(e0, e1, e2, e3)
-        go tbo(e2)
-        go tbo(e3)
+        n0 := tbi(e0)
+        n1 := tbi(e1)
+        n2 := flowgraph.FuncSteerv(e0, e1, e2, e3)
+        n3 := tbo(e2)
+        n4 := tbo(e3)
 
-        time.Sleep(1000000000)
+        go n0.Run()
+ 
+        time.Sleep(time.Second)
 
 }
 ```
@@ -255,5 +267,4 @@ So for this log entry:
 steerv is the name of the Node, it's globally unique id is 2, it has fired six times (0 thru 5), and this time its e0 input steered the e1 input (1005) to the second output (e3).  "{}" indicates an empty input or output.
 
  
-
 
