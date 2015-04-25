@@ -99,15 +99,15 @@ func main() {
         flag.Parse()
         flowgraph.NodeID = int64(*nodeid)
 
-	flowgraph.TraceLevel = flowgraph.V
+        flowgraph.TraceLevel = flowgraph.V
 
         ln, err := net.Listen("tcp", "localhost:37777")
-	if err != nil {
+        if err != nil {
                 flowgraph.StderrLog.Printf("%v\n", err)
-		return
-	}
+                return
+        }
         conn, err := ln.Accept()
-	if err != nil {
+        if err != nil {
                 flowgraph.StderrLog.Printf("%v\n", err)
                 return
         }
@@ -115,9 +115,9 @@ func main() {
         e,n := flowgraph.MakeGraph(1,2)
 
         n[0] = flowgraph.FuncSrc(e[0], conn)
-	n[1] = tbo(e[0])
+        n[1] = tbo(e[0])
 
-	flowgraph.RunAll(n, 2*time.Second)
+        flowgraph.RunAll(n, 2*time.Second)
 
 }
 ```
