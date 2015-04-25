@@ -8,20 +8,19 @@ An [Edge](https://godoc.org/github.com/vectaport/flowgraph#Edge) struct holds ch
 
 
 ```
-// flowgraph Edge                                                                                                                          
+// Edge of a flowgraph.                                                                                                                                             
 type Edge struct {
 
-        // values shared by upstream and downstream Node                                                                                   
-        Name string   	  // for trace                                                                                                     
-        Data chan Datum	  // downstream data channel                                                                                       
-        Ack chan bool 	  // upstream request channel                                                                                      
+        // values shared by upstream and downstream Node                                                                                                            
+        Name string        // for trace                                                                                                                             
+        Data *[]chan Datum // slice of data channels                                                                                                                
+        Ack chan bool      // request (or acknowledge) channel                                                                                                      
 
-        // values unique to upstream and downstream Node                                                                                   
-        Val Datum     	  // generic empty interface                                                                                               
-        Rdy bool      	  // readiness of input 
-        NoOut bool        // set true to inhibit one output, data or ack
-        Aux Datum         // auxiliary empty interface to hold state                                                                                     
-
+        // values unique to upstream and downstream Node                                                                                                            
+        Val Datum          // generic empty interface                                                                                                               
+        RdyCnt int         // readiness of I/O                                                                                                                      
+        NoOut bool         // set true to inhibit one output, data or ack                                                                                           
+        Aux Datum          // auxiliary empty interface to hold state                                                                                               
 }
 ```
 
