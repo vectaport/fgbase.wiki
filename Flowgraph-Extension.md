@@ -4,13 +4,13 @@ The flowgraph model of computation is extendable over sockets with some sort of 
 
 ```
 // FuncSrc reads a data value and writes a '\n' acknowledgement.
-func FuncSrc(x Edge, rw io.ReadWriter) {
+func FuncSrc(x Edge, rw io.ReadWriter) Node {
 
         node := MakeNode("src", nil, []*Edge{&x}, nil, srcFire)
         reader := bufio.NewReader(rw)
         writer := bufio.NewWriter(rw)
         x.Aux = bufio.NewReadWriter(reader, writer)
-        node.Run()
+        return node
 	
 }
 ```
@@ -95,27 +95,29 @@ The test bench for [FuncSrc](https://godoc.org/github.com/vectaport/flowgraph#Fu
 ```
 func main() {
 
-        flowgraph.TraceLevel = flowgraph.V
-        flowgraph.TraceIndent = false
+        nodeid := flag.Int("nodeid", 0, "base for node ids")
+        flag.Parse()
+        flowgraph.NodeID = int64(*nodeid)
+
+	flowgraph.TraceLevel = flowgraph.V
 
         ln, err := net.Listen("tcp", "localhost:37777")
-        if err != nil {
+	if err != nil {
                 flowgraph.StderrLog.Printf("%v\n", err)
-                return
-        }
+		return
+	}
         conn, err := ln.Accept()
-        if err != nil {
+	if err != nil {
                 flowgraph.StderrLog.Printf("%v\n", err)
                 return
         }
 
-        e0 := flowgraph.MakeEdge("e0",nil)
+        e,n := flowgraph.MakeGraph(1,2)
 
-        go flowgraph.FuncSrc(e0, conn)
-        go tbo(e0)
+        n[0] = flowgraph.FuncSrc(e[0], conn)
+	n[1] = tbo(e[0])
 
-        time.Sleep(2*time.Second)
-        flowgraph.StdoutLog.Printf("\n")
+	flowgraph.RunAll(n, 2*time.Second)
 
 }
 ```
