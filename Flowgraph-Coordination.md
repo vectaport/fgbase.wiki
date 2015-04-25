@@ -208,7 +208,7 @@ func tbo(a flowgraph.Edge) {
         node.Run()
 }
 ```
-RunAll the Run method on each Node as a goroutine, then waits a duration before returning, giving the flowgraph time to run. 
+RunAll starts the Run method on each Node as a goroutine, then waits a duration before returning, giving the flowgraph time to run. 
 
 ```
 // RunAll calls Run for each Node.                                                                                                                                  
