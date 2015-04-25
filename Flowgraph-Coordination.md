@@ -35,8 +35,8 @@ type Edge struct {
 There are also make routines for Edge's that will only be connected on one end (a dangling edge).  If the upstream end is disconnected it repeatedly supplies a constant value as input to the Node.  If the downstream end is disconnected it continuously sinks any output value:
 
 ```
-func MakeConstEdge(name string, initVal Datum) Edge
-func MakeSinkEdge(name string) Edge
+func (e *Edge) Const(d Datum)
+func (e *Edge) Sink()
 ```
 
 ## flowgraph.Node
@@ -52,8 +52,8 @@ type Node struct {
         Srcs []*Edge               // upstream links                                                                                       
         Dsts []*Edge               // downstream links                                                                                     
         RdyFunc NodeRdy            // func to test Edge readiness 
-        FireFunc NodeFire          // func to fire Node execution                                                 
-        Cases []reflect.SelectCase // select cases to read from Edge's                                                                     
+        FireFunc NodeFire          // func to fire Node execution 
+        ...                                                                  
 }
 ```
 
@@ -63,8 +63,6 @@ RdyFunc tests the readiness of all the incoming channels, whether data or acknow
 type NodeRdy func(*Node) bool
 type NodeFire func(*Node)
 ```
-
-Finally it has a slice of [reflect.SelectCase](https://godoc.org/reflect#SelectCase) that is used by [Select](https://godoc.org/github.com/vectaport/flowgraph#Select) to read data and requests without blocking or polling.
 
 [MakeNode](https://godoc.org/github.com/vectaport/flowgraph#MakeNode) initializes the Node structure with a slice for source (or upstream) Edge's and another for destination (or downstream) Edge's, along with the ready and fire functions.
 
@@ -84,10 +82,10 @@ FuncSteerv is a goroutine that uses a first input (a) to steer a second input (b
 ```
 // FuncSteerv steers the second value by the first
 // (if a==0 { x = b } else { y = b }).                                                      
-func FuncSteerv(a, b, x, y Edge) {
+func FuncSteerv(a, b, x, y Edge) Node {
 
         node := MakeNode("steerv", []*Edge{&a, &b}, []*Edge{&x, &y}, steervRdy, steervFire)
-        node.Run()
+        return node
 
 }
 ```
@@ -98,11 +96,15 @@ steervRdy tests for the readiness of the entire node:
 
 ```
 func steervRdy (n *Node) bool {
-        if n.Srcs[0].Rdy&&n.Srcs[1].Rdy {
-                if ZeroTest(n.Srcs[0].Val) {
-                        return n.Dsts[0].Rdy
+        a := n.Srcs[0]
+        b := n.Srcs[1]
+        x := n.Dsts[0]
+        y := n.Dsts[1]
+        if a.Rdy()&&b.Rdy() {
+                if ZeroTest(a.Val) {
+                        return x.Rdy()
                 }
-                return n.Dsts[1].Rdy
+                return y.Rdy()
         }
         return false
 }
