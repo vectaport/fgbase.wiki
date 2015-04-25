@@ -208,6 +208,19 @@ func tbo(a flowgraph.Edge) {
         node.Run()
 }
 ```
+RunAll the Run method on each Node as a goroutine, then waits a duration before returning, giving the flowgraph time to run. 
+
+```
+// RunAll calls Run for each Node.                                                                                                                                  
+func RunAll(n []Node, timeout time.Duration) {
+        for i:=0; i<len(n); i++ {
+                var node = n[i]
+                go node.Run()
+        }
+
+        if timeout>0 { time.Sleep(timeout) }
+}
+```
 
 The result when run is a log that traces the execution of each node:
 
