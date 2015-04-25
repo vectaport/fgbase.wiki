@@ -84,7 +84,8 @@ FuncSteerv is a goroutine that uses a first input (a) to steer a second input (b
 // (if a==0 { x = b } else { y = b }).                                                      
 func FuncSteerv(a, b, x, y Edge) Node {
 
-        node := MakeNode("steerv", []*Edge{&a, &b}, []*Edge{&x, &y}, steervRdy, steervFire)
+        node := MakeNode("steerv", []*Edge{&a, &b}, []*Edge{&x, &y}, 
+                steervRdy, steervFire)
         return node
 
 }
