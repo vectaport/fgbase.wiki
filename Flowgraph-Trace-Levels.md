@@ -10,3 +10,6 @@ const (
         VVVV      // full-length array dumps                                                                                   
 )
 ``` 
+
+* _Q_ suppresses all trace output (anything printed through [Tracef](https://godoc.org/github.com/vectaport/flowgraph#Tracef).  Errors are not suppressed.
+* _V_ traces each [Node](https://godoc.org/github.com/vectaport/flowgraph#Node) firing, showing inputs as they were before firing, outputs after firing.
