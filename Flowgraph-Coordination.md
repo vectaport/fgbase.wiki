@@ -261,7 +261,7 @@ tbi(0:8) :e0=int(0)
 ```
 
 Each log entry has the form:  
-_nodename(nodeid:execcnt) [srclist]:[dstlist]_
+_nodename(nodeid:firecnt) [srclist]:[dstlist]_
 
 A srclist or dstlist has this form:  
 _edgename=type(val)[,edgename=type(val)[,...,edgename=type(val)]]_
