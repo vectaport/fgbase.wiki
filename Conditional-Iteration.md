@@ -73,3 +73,5 @@ The above example is as simple as it gets for conditional iterators, with only o
 ![](https://raw.githubusercontent.com/vectaport/flowgraph_test/master/gcd_diag.png)
 
 In GCD the [mod](https://godoc.org/github.com/vectaport/flowgraph#FuncMod) [Node](https://godoc.org/github.com/vectaport/flowgraph#Node) provides this synchronization, requiring both M and N values to arrive before before computing the termination condition (when mod returns zero).
+
+For the full example see the _tbgcd_ Makefile target in http://github.com/vectaport/flowgraph_test.
