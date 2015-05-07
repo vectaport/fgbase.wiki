@@ -27,4 +27,14 @@ either(2:2) e1={},e6=5;e2=5
 ```
 * _VV_ also traces channel IO, each channel read or write of data and acknowledge channels.  The acks only show the channel with an arrow to the left (write) or right (read).
 ```
+tbi(0:0) e0.Data <- int(7)
+rdy(1:*) int(7) <- e0.Data
+rdy(1:0) e0.Ack <-
+rdy(1:0) e5.Ack <-
+rdy(1:0) e1.Data <- int(7)
+either(2:*) int(7) <- e1.Data
+either(2:0) e1.Ack <-
+either(2:0) e2.Data <- int(7)
+sub(3:*) int(7) <- e2.Data
+sub(3:0) e2.Ack <-
 ```
