@@ -38,3 +38,16 @@ either(2:0) e2.Data <- int(7)
 sub(3:*) int(7) <- e2.Data
 sub(3:0) e2.Ack <-
 ```
+* `VVV` outputs the Node state before each input (data or ack) and before each firing.  Data coming from upstream sources are either empty `{}` or show the data that has arrived.  Acks coming from downstream destinations show the count remaining.  At `{0}` the ack is satisfied.  A `*` in the fire count means before the zeroth firing.
+```
+tbi(0:0) <<;e0={0}>>
+rdy(1:*) <<e0={},e5=0;e1={0}>>
+rdy(1:0) <<e0=7,e5=0;e1={0}>>
+either(2:*) <<e1={},e6={};e2={0}>>
+either(2:0) <<e1=7,e6={};e2={0}>>
+sub(3:*) <<e2={},e3=1;e4={0}>>
+sub(3:0) <<e2=7,e3=1;e4={0}>>
+steerc(4:*) <<e4={};e5={1},e6={0}>>
+steerc(4:*) <<e4={};e5={0},e6={0}>>
+steerc(4:0) <<e4=6;e5={0},e6={0}>>
+```
