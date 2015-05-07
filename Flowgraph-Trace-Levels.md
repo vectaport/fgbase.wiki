@@ -1,0 +1,12 @@
+A flowgraph oriented logger traces the execution of a flowgraph by rendering different levels of detail to stdout (errors are printed to a stderr logger and by convention nil is passed on).  The levels of detail are:
+
+```
+// Trace level constants.                                                                                                      
+const (
+        Q = iota  // quiet                                                                                                     
+	V         // trace Node firing                                                                                         
+        VV        // trace channel IO                                                                                          
+        VVV       // trace state before select                                                                                 
+        VVVV      // full-length array dumps                                                                                   
+)
+``` 
