@@ -225,22 +225,22 @@ func RunAll(n []Node, timeout time.Duration) {
 The result when run is a log that traces the execution of each node:
 
 ```
-tbi(0:0) :e0=int(0)
-tbi(1:0) :e1=int(1000)
-steerv(2:0) e0=int(0),e1=int(1000):e2=int(1000),e3={}
-tbi(0:1) :e0=int(1)
-tbi(1:1) :e1=int(1001)
-tbo(3:0) e2=int(1000):
-steerv(2:1) e0=int(1),e1=int(1001):e2={},e3=int(1001)
-tbi(0:2) :e0=int(0)
-tbi(1:2) :e1=int(1002)
-tbo(4:0) e3=int(1001):
-steerv(2:2) e0=int(0),e1=int(1002):e2=int(1002),e3={}
-tbi(1:3) :e1=int(1003)
-tbi(0:3) :e0=int(1)
-steerv(2:3) e0=int(1),e1=int(1003):e2={},e3=int(1003)
-tbo(3:1) e2=int(1002):
-tbi(0:4) :e0=int(0)
+tbi(0:0) ;e0=int(0)
+tbi(1:0) ;e1=int(1000)
+steerv(2:0) e0=int(0),e1=int(1000);e2=int(1000),e3={}
+tbi(0:1) ;e0=int(1)
+tbi(1:1) ;e1=int(1001)
+tbo(3:0) e2=int(1000);
+steerv(2:1) e0=int(1),e1=int(1001);e2={},e3=int(1001)
+tbi(0:2) ;e0=int(0)
+tbi(1:2) ;e1=int(1002)
+tbo(4:0) e3=int(1001);
+steerv(2:2) e0=int(0),e1=int(1002);e2=int(1002),e3={}
+tbi(1:3) ;e1=int(1003)
+tbi(0:3) ;e0=int(1)
+steerv(2:3) e0=int(1),e1=int(1003);e2={},e3=int(1003)
+tbo(3:1) e2=int(1002);
+tbi(0:4) ;e0=int(0)
 tbi(1:4) ;e1=int(1004)
 tbo(4:1) e3=int(1003);
 steerv(2:4) e0=int(0),e1=int(1004);e2=int(1004),e3={}
@@ -261,7 +261,7 @@ tbi(0:8) ;e0=int(0)
 ```
 
 Each log entry has the form:  
-_nodename(nodeid:firecnt) [srclist]:[dstlist]_
+_nodename(nodeid:firecnt) [srclist];[dstlist]_
 
 A srclist or dstlist has this form:  
 _edgename=type(val)[,edgename=type(val)[,...,edgename=type(val)]]_
@@ -271,5 +271,7 @@ So for this log entry:
 `steerv(2:5) e0=int(1),e1=int(1005):e2={},e3=int(1005)`
 
 steerv is the name of the Node, it's globally unique id is 2, it has fired six times (0 thru 5), and this time its e0 input steered the e1 input (1005) to the second output (e3).  "{}" indicates an empty input or output.
+
+More detail on [trace level]([trace level](https://github.com/vectaport/flowgraph/wiki/Flowgraph-Trace-Levels) detail.
 
  
