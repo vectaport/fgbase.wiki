@@ -71,3 +71,5 @@ either(2:20) e1=int(5),e6={}:e2=int(5)
 The above example is as simple as it gets for conditional iterators, with only one circulating value.  Things get interesting when two or more values are circulating in a conditionally iterating ring, because it is necessary to guarantee that one value does not lap any others.  This requires a point (or line) of synchronization in the flowgraph where all values from one iteration have to traverse this point before any value from the next iteration can traverse it.  GCD (greatest common denominator) is a conditional iterator with two values, M and N, that circulate until the result of a modulo operator is zero:
 
 ![](https://raw.githubusercontent.com/vectaport/flowgraph_test/master/gcd_diag.png)
+
+In GCD the [mod](https://godoc.org/github.com/vectaport/flowgraph#FuncMod) [Node](https://godoc.org/github.com/vectaport/flowgraph#Node) provides this synchronization, requiring both M and N values to arrive before before computing the termination condition (when mod returns zero).
