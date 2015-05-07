@@ -53,4 +53,4 @@ steerc(4:0) <<e4=6;e5={0},e6={0}>>
 ```
 * `VVVV` traces everything that has proven at all useful in debugging the flowgraph package.  It also dumps the entirety of slice data, avoiding the ellipsis shortened slices of the lower trace levels.
 
-(trace samples from tbiterator target of github.com/vectaport/flowgraph_test/Makefile)
+(trace samples from tbiterator target of [github.com/vectaport/flowgraph_test/Makefile](github.com/vectaport/flowgraph_test/Makefile))
