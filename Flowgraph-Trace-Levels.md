@@ -25,7 +25,7 @@ sub(3:1) e2=6,e3=1;e4=5
 steerc(4:1) e4=5;e5={},e6=5
 either(2:2) e1={},e6=5;e2=5
 ```
-* _VV_ also traces channel IO, each channel read or write of data and acknowledge channels.  The acks only show the channel with an arrow to the left (write) or right (read).
+* _VV_ also traces channel IO, each channel read or write of data and acknowledge channels.  The acks only show the channel with an arrow to the left (write) or right (read). _*_ indicates a Node hasn't fired yet.
 ```
 tbi(0:0) e0.Data <- int(7)
 rdy(1:*) int(7) <- e0.Data
