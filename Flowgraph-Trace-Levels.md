@@ -4,7 +4,7 @@ A flowgraph oriented logger traces the execution of a flowgraph by rendering dif
 // Trace level constants.                                                                                                      
 const (
         Q = iota  // quiet                                                                                                     
-	V         // trace Node firing                                                                                         
+        V         // trace Node firing                                                                                         
         VV        // trace channel IO                                                                                          
         VVV       // trace state before select                                                                                 
         VVVV      // full-length array dumps                                                                                   
