@@ -2,6 +2,8 @@ The flowgraph package adds a layer of ready-send coordination on top of the exis
 
 A flowgraph is made up of [Node](https://godoc.org/github.com/vectaport/flowgraph#Node)'s linked by [Edge](https://godoc.org/github.com/vectaport/flowgraph#Edge)'s. In a running flowgraph, every Node waits for a complete set of data from upstream and a complete set of acknowledges (requests) from downstream before executing a predefined function and sending the resultant data downstream and requests for the next data upstream.
 
+Flowgraphs are very similar to [flow-based programming](http://en.wikipedia.org/wiki/Flow-based_programming) but have been developed independently through efforts that started with video processing R&D in the 1980's.
+
 ## flowgraph.Edge
 
 An [Edge](https://godoc.org/github.com/vectaport/flowgraph#Edge) struct holds channels for the two-way communication between Node's (downstream data flow, upstream request or acknowledge flow), and at run-time stores the data flowing on the graph and the readiness flag for that flow:
