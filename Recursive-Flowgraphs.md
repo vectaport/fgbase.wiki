@@ -46,12 +46,12 @@ type SortInterface interface {
 
         // Slice returns current slice.                                                                                        
         Slice() []int
-        // Sorted tests if current slice is sorted.                                                                            
+        // SliceSorted tests if current slice is sorted.                                                                            
         SliceSorted() bool
 
         // Original returns original slice                                                                                     
         Original() []int
-        // OrigignalSorted tests if original array is sorted.                                                                  
+        // OriginalSorted tests if original array is sorted.                                                                  
         OriginalSorted() bool
 
         // SubSlice returns a sub-slice.                                                                                       
