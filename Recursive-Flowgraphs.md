@@ -75,7 +75,7 @@ type bushel struct {
 }
 ```
 
-`bushel` is initialized with a random length vector of random integers and send downstream to the pool of sort Node's:
+A `bushel` is initialized with a random length vector of random integers and sent downstream to the pool of sort Node's:
 
 ```
 func tbiRand() sort.Interface {
