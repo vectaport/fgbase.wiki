@@ -22,7 +22,7 @@ func FuncQsort(a, x Edge, poolSz int) []Node {
 }
 ```
 
-Then this pool of quicksort Node's is embedded in a pipeline with a single Node upstream and a single Node downstream:
+Then this pool of quicksort Node's is embedded in a pipeline with a single Node upstream and a single Node downstream.  All the quicksort Node's share the same source and destination Edge's:
 
 ```
         e,n := flowgraph.MakeGraph(2, poolSz+2)
