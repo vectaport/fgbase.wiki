@@ -36,3 +36,21 @@ Then this pool of quicksort Node's is embedded in a pipeline with a single Node 
 ```
 
 ![](https://raw.githubusercontent.com/vectaport/flowgraph_test/master/qsort_diag.png)
+
+
+The input test bench (`tbi`) creates a struct that supports [sort.Interface](https://golang.org/pkg/sort/#Interface):
+
+```
+type bushel struct {
+	Slice []int
+        original []int
+        depth int64
+        bushelID int64
+}
+
+// borrowed from Golang 1.4.2 sort example, copyright notice in flowgraph/GO-LICENSE                                           
+func (a bushel) Len() int           { return len(a.Slice) }
+func (a bushel) Swap(i, j int)      { a.Slice[i], a.Slice[j] = a.Slice[j], a.Slice[i] }
+func (a bushel) Less(i, j int) bool { return a.Slice[i] < a.Slice[j] }
+
+```
