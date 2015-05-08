@@ -276,6 +276,6 @@ So for this log entry:
 
 steerv is the name of the Node, it's globally unique id is 2, it has fired six times (0 thru 5), and this time its e0 input steered the e1 input (1005) to the second output (e3).  "{}" indicates an empty input or output.
 
-More detail on [trace level]([trace level](https://github.com/vectaport/flowgraph/wiki/Flowgraph-Trace-Levels) detail.
+More detail on[trace level](https://github.com/vectaport/flowgraph/wiki/Flowgraph-Trace-Levels) detail.
 
  
