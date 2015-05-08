@@ -41,7 +41,7 @@ Then this pool of quicksort Node's is embedded in a pipeline with a single Node 
 The input test bench (`tbi`) creates a struct that is an extension of [sort.Interface] (https://golang.org/pkg/sort/#Interface) (the Len, Less, and Swap methods are all that is needed to do the sort, the other methods are added for debugging purposes, and could be removed in a production environment):
 
 ```
-type SortInterface interface {
+type RecursiveSort interface {
         sort.Interface
 
         // Slice returns current slice.                                                                                        
