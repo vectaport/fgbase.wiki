@@ -21,3 +21,16 @@ func FuncQsort(a, x Edge, poolSz int) []Node {
 
 }
 ```
+
+Then this pool of quicksort Node's is embedded in a pipeline with a single Node upstream and a single Node downstream:
+
+```
+        e,n := flowgraph.MakeGraph(2, poolSz+2)
+
+        n[0] = tbi(e[0])
+        n[1] = tbo(e[1])
+
+        p := n[2:poolSz+2]
+        copy(p, flowgraph.FuncQsort(e[0], e[1], poolSz))
+
+```
