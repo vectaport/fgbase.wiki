@@ -48,7 +48,6 @@ type bushel struct {
         bushelID int64
 }
 
-// borrowed from Golang 1.4.2 sort example, copyright notice in flowgraph/GO-LICENSE                                           
 func (a bushel) Len() int           { return len(a.Slice) }
 func (a bushel) Swap(i, j int)      { a.Slice[i], a.Slice[j] = a.Slice[j], a.Slice[i] }
 func (a bushel) Less(i, j int) bool { return a.Slice[i] < a.Slice[j] }
