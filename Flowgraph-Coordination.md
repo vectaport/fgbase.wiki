@@ -81,8 +81,6 @@ func MakeNode(
 
 ## Example
 
-![](https://raw.githubusercontent.com/vectaport/flowgraph_test/master/steerv_diag.png)
-
 FuncSteerv makes a Node that uses a first input (a) to steer a second input (b) one of two ways.  If b evaluates to a numeric zero value or false the output is sent to x, otherwise it is sent to y.  The functionality is documented with some Go-like pseudo-code:
 
 ```
@@ -182,6 +180,9 @@ func main() {
 
 }
 ```
+
+![](https://raw.githubusercontent.com/vectaport/flowgraph_test/master/steerv_diag.png)
+
 
 The source (or input) testbench has only outputs, has no ready function (the default requires all data and acknowledges ready), and a fire function that assigns x.Aux to the output x.Val, and toggles the Aux value on x if less than 1, otherwise increments it:
 
