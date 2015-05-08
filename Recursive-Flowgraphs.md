@@ -74,3 +74,26 @@ type bushel struct {
         bushelID int64
 }
 ```
+
+`bushel` is initialized with a random length vector of random integers and send downstream to the pool of sort Node's:
+
+```
+func tbiRand() sort.Interface {
+        var s bushel
+        s.bushelID = atomic.AddInt64(&bushelCnt, 1)-1
+        n := 1024*1024
+        l := rand.Intn(n)
+        for i:=0; i<l; i++ {
+                s.Orig = append(s.Orig, rand.Intn(n))
+        }
+        s.Slic = s.Orig
+        return s
+}
+
+func tbi(x flowgraph.Edge) flowgraph.Node {
+
+        node := flowgraph.MakeNode("tbi", nil, []*flowgraph.Edge{&x}, nil,
+                func(n *flowgraph.Node) { n.Dsts[0].Val = tbiRand() })
+        return node
+}
+```
