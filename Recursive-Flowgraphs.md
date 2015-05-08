@@ -38,7 +38,7 @@ Then this pool of quicksort Node's is embedded in a pipeline with a single Node 
 ![](https://raw.githubusercontent.com/vectaport/flowgraph_test/master/qsort_diag.png)
 
 
-The input test bench (`tbi`) creates a struct that supports [sort.Interface](https://golang.org/pkg/sort/#Interface):
+The input test bench (`tbi`) creates a struct that supports [sort.Interface](https://golang.org/pkg/sort/#Interface).  This is done with a struct instead of a bare slice so that debug information can be incorporated as needed:
 
 ```
 type bushel struct {
