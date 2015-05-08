@@ -276,6 +276,8 @@ So for this log entry:
 
 steerv is the name of the Node, it's globally unique id is 2, it has fired six times (0 thru 5), and this time its e0 input steered the e1 input (1005) to the second output (e3).  "{}" indicates an empty input or output.
 
+## More Info:
+
 * More detail on [trace level](https://github.com/vectaport/flowgraph/wiki/Flowgraph-Trace-Levels) detail.
 
 * This writeup on [flow-based programming](http://en.wikipedia.org/wiki/Flow-based_programming) gives a good overview of the flowgraph paradigm.  Unique to this implementation is the use of acknowledge channels to propagate back pressure, to avoid issues of blocking writes leading to congestion and deadlock. 
