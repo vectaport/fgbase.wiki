@@ -42,7 +42,7 @@ The input test bench (`tbi`) creates a struct that supports [sort.Interface](htt
 
 ```
 type bushel struct {
-	Slice []int
+        Slice []int
         original []int
         depth int64
         bushelID int64
