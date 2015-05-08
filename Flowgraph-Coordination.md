@@ -14,7 +14,7 @@ type Edge struct {
         // values shared by upstream and downstream Node                                                                                                            
         Name string        // for trace                                                                                                                             
         Data *[]chan Datum // slice of data channels                                                                                                                
-        Ack chan bool      // request (or acknowledge) channel                                                                                                      
+        Ack chan Nada      // request (or acknowledge) channel                                                                                                      
 
         // values unique to upstream and downstream Node                                                                                                            
         Val Datum          // generic empty interface                                                                                                               
@@ -26,7 +26,11 @@ type Edge struct {
 
 [Datum](https://godoc.org/github.com/vectaport/flowgraph#Datum) is the general purpose empty interface that can take on any value:
 
-`type Datum interface()`
+`type Datum interface{}`
+
+[Nada](https://godoc.org/github.com/vectaport/flowgraph#Nada) is the zero-size empty struct, adequate for conveying a handshake and nothing else:
+
+`type Nada struct{}`
 
 [MakeEdge](https://godoc.org/github.com/vectaport/flowgraph#MakeEdge) initializes the Edge structure with an optional value to initialize data flow:
 
