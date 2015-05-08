@@ -38,7 +38,7 @@ Then this pool of quicksort Node's is embedded in a pipeline with a single Node 
 ![](https://raw.githubusercontent.com/vectaport/flowgraph_test/master/qsort_diag.png)
 
 
-The input test bench (`tbi`) creates a struct that supports an extension of [sort.Interface] (https://golang.org/pkg/sort/#Interface). SubSlice is the only additional methods required to do the sort, the other methods are for debugging, and could be removed later:
+The input test bench (`tbi`) creates a struct that supports an extension of [sort.Interface] (https://golang.org/pkg/sort/#Interface). SubSlice is the only additional method required to do the sort, the other methods are for debugging, and could be removed later:
 
 ```
 type RecursiveSort interface {
