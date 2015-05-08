@@ -13,8 +13,8 @@ func FuncQsort(a, x Edge, poolSz int) []Node {
 
         for i:=0; i<poolSz; i++ {
                 aa, xx := a,x  // make a copy of the Edge's for each one                                                       
-                n[i] = MakeNodePool("qsort", []*Edge{&aa}, []*Edge{&xx},
-                        nil, qsortFire)
+                n[i] = MakeNodePool(
+                        "qsort", []*Edge{&aa}, []*Edge{&xx}, nil, qsortFire)
         }
         return n
 
