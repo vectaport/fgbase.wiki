@@ -43,16 +43,22 @@ The input test bench (`tbi`) creates a struct that is an extension of [sort.Inte
 ```
 type SortInterface interface {
         sort.Interface
-        // Sorted tests if slice is sorted.                                                                                    
-        Sorted() bool
-	// Sorted tests if original array is sorted.                                                                           
-        OrigSorted() bool
+
+        // Slice returns current slice.                                                                                        
+        Slice() []int
+        // Sorted tests if current slice is sorted.                                                                            
+        SliceSorted() bool
+
+        // Original returns original slice                                                                                     
+        Original() []int
+        // OrigignalSorted tests if original array is sorted.                                                                  
+        OriginalSorted() bool
+
         // SubSlice returns a sub-slice.                                                                                       
         SubSlice(n, m int) Datum
-        // Orig returns original slice                                                                                         
-        Orig() []int
+
         // Depth returns the depth of a recursive sort                                                                         
-	Depth() int64
+        Depth() int64
         // ID returns a unique ID for the object                                                                               
         ID() int64
 }
