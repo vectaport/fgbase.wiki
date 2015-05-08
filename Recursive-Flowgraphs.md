@@ -63,3 +63,14 @@ type RecursiveSort interface {
         ID() int64
 }
 ```
+
+An unpublished struct `bushel` is declared that meets the RecursiveSort API (see tbqsort.go example in flowgraph_test repository for method detail):
+
+```
+type bushel struct {
+        Slic []int
+        Orig []int
+        depth int64
+        bushelID int64
+}
+```
