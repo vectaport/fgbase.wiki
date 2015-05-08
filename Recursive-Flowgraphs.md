@@ -34,3 +34,5 @@ Then this pool of quicksort Node's is embedded in a pipeline with a single Node 
         copy(p, flowgraph.FuncQsort(e[0], e[1], poolSz))
 
 ```
+
+![](https://raw.githubusercontent.com/vectaport/flowgraph_test/master/qsort_diag.png)
