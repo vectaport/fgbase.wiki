@@ -28,7 +28,7 @@ type Edge struct {
 
 `type Datum interface{}`
 
-[Nada](https://godoc.org/github.com/vectaport/flowgraph#Nada) is the zero-size empty struct, adequate for conveying a handshake and nothing else:
+[Nada](https://godoc.org/github.com/vectaport/flowgraph#Nada) is the zero-size empty struct, adequate for conveying a handshake and nothing more:
 
 `type Nada struct{}`
 
