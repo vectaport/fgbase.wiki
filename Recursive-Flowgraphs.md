@@ -38,16 +38,22 @@ Then this pool of quicksort Node's is embedded in a pipeline with a single Node 
 ![](https://raw.githubusercontent.com/vectaport/flowgraph_test/master/qsort_diag.png)
 
 
-The input test bench (`tbi`) creates a struct that supports [sort.Interface](https://golang.org/pkg/sort/#Interface).  This is done with a struct instead of a bare slice so that debug information can be incorporated as needed:
+The input test bench (`tbi`) creates a struct that is an extension of [sort.Interface] (https://golang.org/pkg/sort/#Interface):
 
 ```
-type bushel struct {
-        Slice []int
-        ...
+type SortInterface interface {
+        sort.Interface
+        // Sorted tests if slice is sorted.                                                                                    
+        Sorted() bool
+	// Sorted tests if original array is sorted.                                                                           
+        OrigSorted() bool
+        // SubSlice returns a sub-slice.                                                                                       
+        SubSlice(n, m int) Datum
+        // Orig returns original slice                                                                                         
+        Orig() []int
+        // Depth returns the depth of a recursive sort                                                                         
+	Depth() int64
+        // ID returns a unique ID for the object                                                                               
+        ID() int64
 }
-
-func (a bushel) Len() int           { return len(a.Slice) }
-func (a bushel) Swap(i, j int)      { a.Slice[i], a.Slice[j] = a.Slice[j], a.Slice[i] }
-func (a bushel) Less(i, j int) bool { return a.Slice[i] < a.Slice[j] }
-
 ```
