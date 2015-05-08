@@ -4,17 +4,17 @@ Golang supports multiple readers and writers on a single channel. The run-time s
 // FuncQsort recursively implements a quicksort with goroutines                                                                
 // (x=qsort(a)).                                                                                                               
 func FuncQsort(a, x Edge, poolSz int) []Node {
-	
-	// Make a pool of qsort nodes that can be dynamically used,                                                            
-        // and reserve one for the front end input into this dynamically                                                       
-	// extruded flowgraph.                                                                                                 
-        n := MakeNodes(poolSz)
-        poolQsortSz = int64(poolSz)-1
 
-        for i:=0; i<poolSz; i++ {
-	        aa, xx := a,x  // make a copy of the Edge's for each one                                                       
-	        n[i] = MakeNodePool("qsort", []*Edge{&aa}, []*Edge{&xx},
-                        nil, qsortFire)
+	// Make a pool of qsort nodes that can be dynamically used,                                                            
+	// and reserve one for the front end input into this dynamically                                                       
+	// extruded flowgraph.                                                                                                 
+	n := MakeNodes(poolSz)
+	poolQsortSz = int64(poolSz)-1
+
+	for i:=0; i<poolSz; i++ {
+		aa, xx := a,x  // make a copy of the Edge's for each one                                                       
+		n[i] = MakeNodePool("qsort", []*Edge{&aa}, []*Edge{&xx},
+			nil, qsortFire)
 	}
         return n
 
