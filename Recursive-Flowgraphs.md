@@ -1,20 +1,22 @@
 Golang supports multiple readers and writers on a single channel. The run-time system takes care of pairing up two winners for each transmission, and alternating between all possible candidates in a random and fair manner.  The first step in demonstrating recursive flowgraphs is to leverage this capability to make a pool of [Node](https://godoc.org/github.com/vectaport/flowgraph#Node)'s all of which share a channel for input data and and a channel for output data.
 
 ```
-// FuncQsort recursively implements a quicksort with goroutines (x=qsort(a)).                                                  
+// FuncQsort recursively implements a quicksort with goroutines                                                                
+// (x=qsort(a)).                                                                                                               
 func FuncQsort(a, x Edge, poolSz int) []Node {
 	
 	// Make a pool of qsort nodes that can be dynamically used,                                                            
         // and reserve one for the front end input into this dynamically                                                       
 	// extruded flowgraph.                                                                                                 
         n := MakeNodes(poolSz)
-
         poolQsortSz = int64(poolSz)-1
-	for i:=0; i<poolSz; i++ {
+
+        for i:=0; i<poolSz; i++ {
 	        aa, xx := a,x  // make a copy of the Edge's for each one                                                       
-	        n[i] = MakeNodePool("qsort", []*Edge{&aa}, []*Edge{&xx}, nil, qsortFire)
+	        n[i] = MakeNodePool("qsort", []*Edge{&aa}, []*Edge{&xx},
+                        nil, qsortFire)
 	}
-	return n
+        return n
 
 }
 ```
