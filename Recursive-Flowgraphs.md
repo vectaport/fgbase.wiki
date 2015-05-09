@@ -54,7 +54,7 @@ type RecursiveSort interface {
 
         // Original returns original slice                                                                                     
         Original() []int
-        // OriginalSorted tests if original array is sorted.                                                                  
+        // OriginalSorted tests if original slice is sorted.                                                                  
         OriginalSorted() bool
 
         // Depth returns the depth of a recursive sort                                                                         
