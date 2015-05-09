@@ -98,7 +98,7 @@ func tbi(x flowgraph.Edge) flowgraph.Node {
 }
 ```
 
-The input test bench writes `bushel` value to the data channel shared by all qsort Node's in the pool.  One of the Node's that is ready (waiting on select) will be chosen to read the data channel.  That Node acks back right away on the single acknowledge channel, so that the next `bushel` flowing into the qsort pool can proceed:
+The input test bench writes a `bushel` value to the data channel shared by all qsort Node's in the pool.  One of the Node's that is ready (waiting on select) will be chosen to read the data channel.  That Node acks back right away on the single acknowledge channel, so that the next `bushel` flowing into the qsort pool can proceed:
 
 ```
 func qsortFire (n *Node) {
