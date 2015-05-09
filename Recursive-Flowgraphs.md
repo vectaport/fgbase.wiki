@@ -98,13 +98,12 @@ func tbi(x flowgraph.Edge) flowgraph.Node {
 }
 ```
 
-The input test bench causes the `bushel` value to be written to the data channel shared by all qsort Node's in the pool.  One of the Node's that is ready (waiting on select) will be chosen to read the data channel.  That Node acks back right away on the single acknowledge channel, so that the next `bushel` flowing into the qsort can proceed.  But before doing that fire function tests if an alternate ack channel was bundled with the `bushel` and stored in the Edge's auxiliary Ack channel, Ack2:
+The input test bench writes `bushel` value to the data channel shared by all qsort Node's in the pool.  One of the Node's that is ready (waiting on select) will be chosen to read the data channel.  That Node acks back right away on the single acknowledge channel, so that the next `bushel` flowing into the qsort pool can proceed:
 
 ```
 func qsortFire (n *Node) {
 
         a := n.Srcs[0]
-        steerAck := a.Ack2 != nil
         a.SendAck(n) // write early to let flow go on                                                                          
 
 ```
