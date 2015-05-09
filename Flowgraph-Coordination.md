@@ -95,6 +95,9 @@ func FuncSteerv(a, b, x, y Edge) Node {
 }
 ```
 
+![](https://raw.githubusercontent.com/vectaport/flowgraph_test/master/steerv_diag.png)
+
+
 The data values to be read from &a and &b and written to either &x and &y are empty interfaces that can be any value.  
 
 steervRdy tests for the readiness of the entire node:
@@ -180,8 +183,6 @@ func main() {
 
 }
 ```
-
-![](https://raw.githubusercontent.com/vectaport/flowgraph_test/master/steerv_diag.png)
 
 
 The source (or input) testbench has only outputs, has no ready function (the default requires all data and acknowledges ready), and a fire function that assigns x.Aux to the output x.Val, and toggles the Aux value on x if less than 1, otherwise increments it:
