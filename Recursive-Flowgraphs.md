@@ -1,4 +1,4 @@
-Golang supports multiple readers and writers on a single channel. The run-time system takes care of pairing up two winners for each transmission, and alternating between all possible candidates in a random and fair manner.  The first step in demonstrating recursive flowgraphs is to leverage this capability to make a pool of [Node](https://godoc.org/github.com/vectaport/flowgraph#Node)'s all of which share a channel for input data and and a channel for output data.
+Golang supports multiple readers and writers on a single channel. The run-time system takes care of pairing up two winners for each transmission, and alternating between all possible candidates in a random and fair manner.  The first step in demonstrating recursive flowgraphs is to leverage this capability to make a [Pool](https://godoc.org/github.com/vectaport/flowgraph#Pool) of [Node](https://godoc.org/github.com/vectaport/flowgraph#Node)'s all of which share a channel for input data and and a channel for output data.
 
 ```
 // FuncQsort recursively implements a quicksort with goroutines                                                                                                                             
@@ -13,17 +13,16 @@ func FuncQsort(a, x Edge, poolSz, poolReserve int32 ) *Pool {
 }
 ```
 
-Then this pool of quicksort Node's is embedded in a pipeline with a single Node upstream and a single Node downstream.  All the quicksort Node's share the same source and destination Edge's:
+Then this Pool of quicksort Node's is embedded in a pipeline with a single Node upstream and a single Node downstream.  All the quicksort Node's share the same source and destination Edge's:
 
 ```
         e,n := flowgraph.MakeGraph(2, poolSz+2)
 
-        n[0] = tbi(e[0])
+        n[0] = tbi(e[0], pow2)
         n[1] = tbo(e[1])
 
-        p := n[2:poolSz+2]
-        copy(p, flowgraph.FuncQsort(e[0], e[1], poolSz))
-
+        p := flowgraph.FuncQsort(e[0], e[1], poolSz, 1)
+        copy(n[2:poolSz+2], p.Nodes())
 ```
 
 ![](https://raw.githubusercontent.com/vectaport/flowgraph_test/master/qsort_diag.png)
