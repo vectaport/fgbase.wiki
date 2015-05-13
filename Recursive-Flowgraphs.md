@@ -6,7 +6,8 @@ Golang supports multiple readers and writers on a single channel. The run-time s
 func FuncQsort(a, x Edge, poolSz, poolReserve int32 ) *Pool {
 
         // Make a pool of qsort nodes that can be dynamically used,                                                                                                                         
-        PoolQsort = MakePool(poolSz, poolReserve, "qsort", []Edge{a}, []Edge{x}, nil, qsortFire)
+        PoolQsort = MakePool(poolSz, poolReserve, "qsort", 
+                []Edge{a}, []Edge{x}, nil, qsortFire)
         return &PoolQsort
 
 }
