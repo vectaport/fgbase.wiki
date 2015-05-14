@@ -136,9 +136,6 @@ The `bushel` is extracted from the [Datum](https://godoc.org/github.com/vectapor
 
         n.Tracef("Original(%p) sorted %t, Sliced sorted %t, depth=%d, id=%d, len=%d, poolsz=%d\n",
                 d.Original(), d.OriginalSorted(), d.SliceSorted(), d.Depth(), d.ID(), d.Len(), p.size )
-        if d.Depth()==0 {
-                n.Tracef("BEGIN for id=%d, depth=0, len=%d\n", d.ID(), d.Len())
-        }
 ```
 
 If the slice to be sorted is small enough so that it no longer makes sense to distribute the work through recursion to other goroutines, then the sort is done locally.  Also the sort is done locally if there are not enough free Node's in the Pool to recurse into.  In this manner the Pool will never completely empty, because there are always a reserved number of Node's of each possible input (each upstream Node with a copy of the data channel).  
@@ -170,7 +167,6 @@ If the rest of the quicksort can be dealt with recursively, the first step is to
         var lo,hi Datum
         c := 0
         if mlo>0 {
-                n.Tracef("Original(%p) recurse left [0:%d], id=%d, depth will be %d\n", d.Original(), mlo, d.ID(), d.Depth()+1)
                 lo = n.NodeWrap(d.SubSlice(0, mlo))
                 xBack.Val = lo
                 xBack.SendData(n)
@@ -179,7 +175,6 @@ If the rest of the quicksort can be dealt with recursively, the first step is to
                 p.Free(n, 1)
         }
         if l-mhi>0 {
-                n.Tracef("Original(%p) recurse right [%d:%d], id=%d, depth will be %d\n", d.Original(), mhi, l, d.ID(), d.Depth()+1)
                 hi = n.NodeWrap(d.SubSlice(mhi, l))
                 xBack.Val = hi
                 xBack.SendData(n)
