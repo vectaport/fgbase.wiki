@@ -154,12 +154,15 @@ If the slice to be sorted is small enough so that it no longer makes sense to di
         }
 ```
 
-If the rest of the quicksort can be dealt with recursively, the first step is to do the pivot operation on the entire slice at this point.  `doPivot` in the flowgraph package is a verbatim copy of the unexported `sort.doPivot` (the GO-LICENSE is distributed with the package). In the event `sort.doPivot` becomes `sort.DoPivot` this code redundancy will go away.  In the event `sort.doPivot` disappears this example will keep working. 
+If the rest of the quicksort can be dealt with recursively, the first step is to do the pivot operation on the entire slice at this point. `doPivot` returns the low and high indices of the quicksort pivot and sorts all values into above and below this pivot.
+
+ `doPivot` in the flowgraph package is a verbatim copy of the unexported `sort.doPivot` (the GO-LICENSE is distributed with the package). In the event `sort.doPivot` becomes `sort.DoPivot` this code redundancy will go away.  In the event `sort.doPivot` disappears this example will keep working. 
 
 ```
         mlo,mhi := doPivot(d, 0, l)
 ```
 
+Knowing where to recurse, the slice undergoing sort is split into above and below the pivot, and each is sent back into the quicksort pool.  This is accomplished by modifying the output Edge `x` so that it reuses the data channel from the input Edge `a`.  Once again `NodeWrap` is used to wrap the newly created slice Datum with the current Node, so that the downstream Node (which will also be a quicksort Node) can ack back.
 ```
         // Make a substitute output Edge to point back to the Pool.                                                                                                                         
         xBack := x.PoolEdge(a)
