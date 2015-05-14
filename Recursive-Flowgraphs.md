@@ -68,10 +68,11 @@ type bushel struct {
 A `bushel` is initialized with a random length vector of random integers and sent downstream to the pool of sort Node's:
 
 ```
-func tbiRand() RecursiveSort {
+func tbiRand(pow2 uint) RecursiveSort {
         var s bushel
-        s.bushelID = atomic.AddInt64(&bushelCnt, 1)-1
-        n := rand.Int(1<<20)
+        s.bushelID = bushelCnt
+        bushelCnt += 1
+        n := rand.Int(1<<pow2)
         l := rand.Intn(n)
         for i:=0; i<l; i++ {
                 s.Orig = append(s.Orig, rand.Intn(l))
