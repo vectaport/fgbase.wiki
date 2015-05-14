@@ -182,6 +182,6 @@ Knowing where to recurse, the slice undergoing sort is split into above and belo
                 xBack.SendData(n)
                 x.RdyCnt++
         } else {
-		p.Free(n, 1)
+                p.Free(n, 1)
         }
 ```
