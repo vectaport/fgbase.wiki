@@ -185,3 +185,6 @@ Knowing where to recurse, the slice undergoing sort is split into above and belo
                 p.Free(n, 1)
         }
 ```
+
+Finally pack both outputs into the actual output Edge `x` so the trace system can output them both (separated by a "|"), and disable any further output for `x`.
+
