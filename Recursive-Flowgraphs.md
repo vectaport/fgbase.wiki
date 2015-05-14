@@ -108,6 +108,8 @@ func qsortFire (n *Node) {
 
 From a Pool an acknowledge does not imply that the downstream Node is ready for more data.  Instead it implies that the Pool itself is ready for more data.
 
+
+This allocation of a Pool Node must be balanced by a freeing of a Pool Node when leaving `qsortFire` via a deferred func.  Any Node allocated for recursion fan-out must be freed as well.
 ```
         // If upstream is a Node from PoolQsort.                                                                                                                                            
         recursed := n.Recursed()
@@ -121,3 +123,5 @@ From a Pool an acknowledge does not imply that the downstream Node is ready for 
         }()
 
 ```
+
+This allocation of a Pool Node 
