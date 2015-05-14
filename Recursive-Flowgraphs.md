@@ -143,6 +143,8 @@ The `bushel` is extracted from the [Datum](https://godoc.org/github.com/vectapor
 
 If the slice to be sorted is small enough so that it no longer makes sense to distribute the work through recursion to other goroutines, then the sort is done locally.  Also the sort is done locally if there are not enough free Node's in the Pool to recurse into.  In this manner the Pool will never completely empty, because there are always a reserved number of Node's of each possible input (each upstream Node with a copy of the data channel).  
 
+`n.NodeWrap(d)` wraps result with a Node pointer, so the downstream Node can steer its ack back to there right Node.  `x.NoOut` set to `true` inhibits further output on this Edge this time around.
+
 ```
         l := d.Len()
 
@@ -155,7 +157,8 @@ If the slice to be sorted is small enough so that it no longer makes sense to di
         }
 ```
 
-`n.NodeWrap(d)` wraps result with a Node pointer, so the downstream Node can steer its ack back to there right Node.  `x.NoOut` set to `true` inhibits further output on this Edge for this firing.
+If the rest of the quicksort can be dealt with recursively, the first step is to do the pivot operation on the entire slice at this point.  `doPivot` in the flowgraph package is a verbatim copy of the unexported `sort.doPivot` (the GO-LICENSE is distributed with the package). In the event `sort.doPivot` becomes `sort.DoPivot` this code redundancy will go away.  In the event `sort.doPivot` disappears this example will keep working. 
 
 ```
+        mlo,mhi := doPivot(d, 0, l)
 ```
