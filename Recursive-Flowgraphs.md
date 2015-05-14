@@ -124,4 +124,19 @@ This allocation of a Pool Node must be balanced by a freeing of a Pool Node when
 
 ```
 
-This allocation of a Pool Node 
+The `bushel` is extracted from the [Datum](https://godoc.org/github.com/vectaport/flowgraph#Datum) but only the [RecursiveSort](https://godoc.org/github.com/vectaport/flowgraph#RecursiveSort) interface is visible, and can be used for displaying state:
+
+```
+        d,ok := a.Val.(RecursiveSort)
+        if !ok {
+                n.LogError("not of type RecursiveSort (%T)\n", a.Val)
+                return
+        }
+
+
+        n.Tracef("Original(%p) sorted %t, Sliced sorted %t, depth=%d, id=%d, len=%d, poolsz=%d\n",
+                d.Original(), d.OriginalSorted(), d.SliceSorted(), d.Depth(), d.ID(), d.Len(), p.size )
+        if d.Depth()==0 {
+                n.Tracef("BEGIN for id=%d, depth=0, len=%d\n", d.ID(), d.Len())
+        }
+```
