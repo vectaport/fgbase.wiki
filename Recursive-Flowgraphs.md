@@ -162,3 +162,29 @@ If the rest of the quicksort can be dealt with recursively, the first step is to
 ```
         mlo,mhi := doPivot(d, 0, l)
 ```
+
+```
+        // Make a substitute output Edge to point back to the Pool.                                                                                                                         
+        xBack := x.PoolEdge(a)
+
+        var lo,hi Datum
+        c := 0
+        if mlo>0 {
+                n.Tracef("Original(%p) recurse left [0:%d], id=%d, depth will be %d\n", d.Original(), mlo, d.ID(), d.Depth()+1)
+                lo = n.NodeWrap(d.SubSlice(0, mlo))
+                xBack.Val = lo
+                xBack.SendData(n)
+                c++
+        } else {
+                p.Free(n, 1)
+        }
+        if l-mhi>0 {
+                n.Tracef("Original(%p) recurse right [%d:%d], id=%d, depth will be %d\n", d.Original(), mhi, l, d.ID(), d.Depth()+1)
+                hi = n.NodeWrap(d.SubSlice(mhi, l))
+                xBack.Val = hi
+                xBack.SendData(n)
+                c++
+        } else {
+		p.Free(n, 1)
+        }
+```
