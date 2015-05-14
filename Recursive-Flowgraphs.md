@@ -112,7 +112,7 @@ From a Pool an acknowledge does not imply that the downstream Node is ready for 
         // If upstream is a Node from PoolQsort.                                                                                                                                            
         recursed := n.Recursed()
 
-        // Return the right number of nodes to the pool.                                                                                                                                    
+        // Return the right number of Node's to the Pool.                                                                                                                                    
         defer func() {
                 m := 0
                 if ackEarly { m++  }
