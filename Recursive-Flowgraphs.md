@@ -194,3 +194,5 @@ Finally pack both outputs into the actual output Edge `x` so the trace system ca
 
 }
 ```
+
+For the full example see the _tbqsort_ Makefile target in http://github.com/vectaport/flowgraph_test.
