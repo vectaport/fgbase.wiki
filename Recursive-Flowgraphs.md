@@ -162,13 +162,13 @@ If the rest of the quicksort can be dealt with recursively, the first step is to
         mlo,mhi := doPivot(d, 0, l)
 ```
 
-Knowing where to recurse, the slice undergoing sort is split into above and below the pivot, and each is sent back into the quicksort pool.  This is accomplished by modifying the output Edge `x` so that it reuses the data channel from the input Edge `a`.  Once again `NodeWrap` is used to wrap the newly created slice Datum with the current Node, so that the downstream Node (which will also be a quicksort Node) can ack back.  Notice if the high or low sub-slice is of length 0 the Node allocated for it is freed.
+Knowing where to recurse, the slice undergoing sort is split into above and below the pivot, and each is sent back into the quicksort pool.  This is accomplished by modifying the output Edge `x` so that it reuses the data channel from the input Edge `a`.  Once again `NodeWrap` is used to wrap the newly created slice Datum with the current Node, so that the downstream Node (which will also be a quicksort Node) can ack back.  Notice if the high or low sub-slice is of length 0 or 1 the Node allocated for it is freed.
 ```
         // Make a substitute output Edge to point back to the Pool.                                                                                                                         
         xBack := x.PoolEdge(a)
 
         var lo,hi Datum
-        if mlo>0 {
+        if mlo>1 {
                 lo = n.NodeWrap(d.SubSlice(0, mlo))
                 xBack.Val = lo
                 xBack.SendData(n)
@@ -176,7 +176,7 @@ Knowing where to recurse, the slice undergoing sort is split into above and belo
         } else {
                 p.Free(n, 1)
         }
-        if l-mhi>0 {
+        if l-mhi>1 {
                 hi = n.NodeWrap(d.SubSlice(mhi, l))
                 xBack.Val = hi
                 xBack.SendData(n)
