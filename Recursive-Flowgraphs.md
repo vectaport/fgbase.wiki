@@ -101,7 +101,7 @@ func qsortFire (n *Node) {
 	// If upstream is a Node from PoolQsort.                                                                                                                                            
         recursed := n.Recursed()
 
-        // If you can reserve a Pool Node for the next upstream use then ack early.                                                                                                         
+        // Ack early if Node available for upstream use.
         ackEarly := p.Alloc(n, 1)
         if ackEarly {
                 a.SendAck(n)
