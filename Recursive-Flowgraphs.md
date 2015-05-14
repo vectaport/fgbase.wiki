@@ -95,6 +95,16 @@ The input test bench writes a `bushel` value to the data channel shared by all q
 func qsortFire (n *Node) {
 
         a := n.Srcs[0]
-        a.SendAck(n) // write early to let flow go on                                                                          
+        x := n.Dsts[0]
+        p := &PoolQsort
 
+	// If upstream is a Node from PoolQsort.                                                                                                                                            
+        recursed := n.Recursed()
+
+        // If you can reserve a Pool Node for the next upstream use then ack early.                                                                                                         
+        ackEarly := p.Alloc(n, 1)
+        if ackEarly {
+                a.SendAck(n)
+                a.NoOut = true
+        }
 ```
