@@ -89,7 +89,7 @@ func tbi(x flowgraph.Edge) flowgraph.Node {
 }
 ```
 
-The input test bench writes a `bushel` value to the data channel shared by all qsort Node's in the pool.  One of the Node's that is ready (waiting on select) will be chosen to read the data channel.  That Node acks back right away on the single acknowledge channel, so that the next `bushel` flowing into the qsort pool can proceed:
+The input test bench writes a `bushel` value to the data channel shared by all qsort Node's in the pool.  One of the Node's that is ready (waiting on select) will be chosen to read the data channel.  That Node can ack back right away on the single acknowledge channel, so that the next `bushel` flowing into the qsort pool can proceed, if and only if there is another Node available in the Pool:
 
 ```
 func qsortFire (n *Node) {
@@ -98,13 +98,26 @@ func qsortFire (n *Node) {
         x := n.Dsts[0]
         p := &PoolQsort
 
-	// If upstream is a Node from PoolQsort.                                                                                                                                            
-        recursed := n.Recursed()
-
         // Ack early if Node available for upstream use.
         ackEarly := p.Alloc(n, 1)
         if ackEarly {
                 a.SendAck(n)
                 a.NoOut = true
         }
+```
+
+From a Pool an acknowledge does not imply that the downstream Node is ready for more data.  Instead it implies that the Pool itself is ready for more data.
+
+```
+        // If upstream is a Node from PoolQsort.                                                                                                                                            
+        recursed := n.Recursed()
+
+        // Return the right number of nodes to the pool.                                                                                                                                    
+        defer func() {
+                m := 0
+                if ackEarly { m++  }
+                if recursed { m++ }
+                if m!=0 { p.Free(n, m) }
+        }()
+
 ```
