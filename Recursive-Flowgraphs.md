@@ -168,12 +168,11 @@ Knowing where to recurse, the slice undergoing sort is split into above and belo
         xBack := x.PoolEdge(a)
 
         var lo,hi Datum
-        c := 0
         if mlo>0 {
                 lo = n.NodeWrap(d.SubSlice(0, mlo))
                 xBack.Val = lo
                 xBack.SendData(n)
-                c++
+                x.RdyCnt++
         } else {
                 p.Free(n, 1)
         }
@@ -181,7 +180,7 @@ Knowing where to recurse, the slice undergoing sort is split into above and belo
                 hi = n.NodeWrap(d.SubSlice(mhi, l))
                 xBack.Val = hi
                 xBack.SendData(n)
-                c++
+                x.RdyCnt++
         } else {
 		p.Free(n, 1)
         }
