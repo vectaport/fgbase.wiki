@@ -189,7 +189,7 @@ Knowing where to recurse, the slice undergoing sort is split into above and belo
 Finally pack both outputs into the actual output Edge `x` so the trace system can output them both (separated by a "|"), and disable any further output for `x`.
 
 ```
-	x.Val = DoubleDatum{lo, hi} // for tracing as lo|hi.                                                                                                                                
+        x.Val = DoubleDatum{lo, hi} // for tracing as lo|hi.                                                                                                                                
         x.NoOut = true
 
 }
