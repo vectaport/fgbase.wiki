@@ -79,7 +79,7 @@ func tbiRand(pow2 uint) RecursiveSort {
 func tbi(x flowgraph.Edge) flowgraph.Node {
 
         node := flowgraph.MakeNode("tbi", nil, []*flowgraph.Edge{&x}, nil,
-                func(n *flowgraph.Node) { x.Val = tbiRand() })
+                func(n *flowgraph.Node) { x.Val = tbiRand(20) })
         return node
 }
 ```
