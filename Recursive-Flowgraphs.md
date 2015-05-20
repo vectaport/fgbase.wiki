@@ -39,14 +39,9 @@ type RecursiveSort interface {
 
          // Slice returns current slice.                                                                                        
         Slice() []int
-        // SliceSorted tests if current slice is sorted.                                                                            
-        SliceSorted() bool
-
-        // Original returns original slice                                                                                     
+         // Original returns original slice                                                                                     
         Original() []int
-        // OriginalSorted tests if original slice is sorted.                                                                  
-        OriginalSorted() bool
-
+ 
         // Depth returns the depth of a recursive sort                                                                         
         Depth() int64
         // ID returns a unique ID for the object                                                                               
