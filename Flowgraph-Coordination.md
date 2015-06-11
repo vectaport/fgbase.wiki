@@ -81,7 +81,7 @@ func MakeNode(
 
 ## Example
 
-FuncSteerv makes a Node that uses a first input _a_ to steer a second input _b_ one of two ways.  If _a_ evaluates to a numeric zero value or false the output is sent to _x_, otherwise it is sent to _y_.  The functionality is documented with some Go-like pseudo-code:
+FuncSteerv makes a Node that uses a first input (a) to steer a second input (b) one of two ways.  If the first input is a numeric zero or false the output is sent to x, otherwise it is sent to y.  The functionality is documented with some Go-like pseudo-code:
 
 ```
 // FuncSteerv steers the second value by the first
