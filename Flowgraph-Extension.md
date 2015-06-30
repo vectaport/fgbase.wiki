@@ -79,7 +79,7 @@ func dstFire (n *Node) {
 }
 ```
 
-However since that means an ack would be read before any data can be written, the initial read needs to be skipped.  This is accomplished by bundling the buffo.ReadWriter stored in Edge.Aux with an Initialization flag set true after the first time:
+However since that means an ack would be read before any data can be written, the initial read needs to be skipped.  This is accomplished by bundling the bufio.ReadWriter stored in Edge.Aux with an Initialization flag set true after the first time:
 
 ```
 type irw struct {
