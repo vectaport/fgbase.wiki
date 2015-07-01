@@ -150,4 +150,6 @@ func main() {
 }
 ```
 
-For the full example see the _tbsrcdst_ Makefile target in http://github.com/vectaport/flowgraph_test.
+For the full example see the _tbsrcdst_ Makefile target in http://github.com/vectaport/flowgraph_test.  
+
+The above describes a non-buffered remote connection.  To implement a buffered remote connection it became necessary to extend [Edge](https://godoc.org/github.com/vectaport/flowgraph#Edge) with [Src()](https://godoc.org/github.com/vectaport/flowgraph#Src) and [Dst()](https://godoc.org/github.com/vectaport/flowgraph#Dst) methods that create dangling edges hooked up to a  "hostname:portum" socket using buffered data and ack channels.  Src() listens for incoming connections on the host port, Dst() connects to a remote host port.
