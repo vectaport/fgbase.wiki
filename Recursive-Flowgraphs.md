@@ -133,7 +133,7 @@ The `bushel` is extracted from the [Datum](https://godoc.org/github.com/vectapor
                 d.Original(), d.OriginalSorted(), d.SliceSorted(), d.Depth(), d.ID(), d.Len(), p.size )
 ```
 
-If the slice to be sorted is small enough so that it no longer makes sense to distribute the work through recursion to other goroutines, then the sort is done locally.  Also the sort is done locally if there are not enough free Node's in the Pool to recurse into.  In this manner the Pool will never completely empty, because there are always a reserved number of Node's of each possible input (each upstream Node with a copy of the data channel).  
+If the slice to be sorted is small enough so that it no longer makes sense to distribute the work through recursion to other goroutines the sort is done locally.  Also the sort is done locally if there are not enough free Node's in the Pool to recurse into.  In this manner the Pool will never completely empty, because there are always a reserved number of Node's of each possible input (each upstream Node with a copy of the data channel).  
 
 `n.NodeWrap(d)` wraps result with a Node pointer, so the downstream Node can steer its ack back to there right Node.  `x.NoOut` set to `true` inhibits further output on this Edge this time around.
 
