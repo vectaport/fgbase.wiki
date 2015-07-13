@@ -25,7 +25,7 @@ sub(3:1) e2=6,e3=1;e4=5
 steerc(4:1) e4=5;e5={},e6=5
 either(2:2) e1={},e6=5;e2=5
 ```
-* `VV` also traces channel IO, each read or write of data and acknowledge channels.  The acks only show the channel with an arrow to the left (write) or right (read). `*` indicates a Node hasn't fired yet.
+* `VV` also traces channel IO, each read or write of data and acknowledge channels.  The acks only show the channel with an arrow to the left (write) or right (read). `*` indicates a Node hasn't fired yet.  `(s)` indicates a read happened out of a select statement.  `(!s)` indicates an opportunistic read happened on a non-empty channel.
 ```
 tbi(0:0) e0.Data <- 7
 rdy(1:*) 7 <- e0.Data (s)
