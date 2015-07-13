@@ -27,16 +27,16 @@ either(2:2) e1={},e6=5;e2=5
 ```
 * `VV` also traces channel IO, each read or write of data and acknowledge channels.  The acks only show the channel with an arrow to the left (write) or right (read). `*` indicates a Node hasn't fired yet.
 ```
-tbi(0:0) e0.Data <- int(7)
-rdy(1:*) int(7) <- e0.Data
+tbi(0:0) e0.Data <- 7
+rdy(1:*) 7 <- e0.Data (s)
 rdy(1:0) e0.Ack <-
 rdy(1:0) e5.Ack <-
-rdy(1:0) e1.Data <- int(7)
-either(2:*) int(7) <- e1.Data
+rdy(1:0) e1.Data <- 7
+steerc(4:*) <- e5.Ack (s)
+tbi(0:0) <- e0.Ack (s)
+either(2:*) 7 <- e1.Data (s)
+tbi(0:1) e0.Data <- 3
 either(2:0) e1.Ack <-
-either(2:0) e2.Data <- int(7)
-sub(3:*) int(7) <- e2.Data
-sub(3:0) e2.Ack <-
 ```
 * `VVV` traces the Node state before each input (data or ack) and before each firing.  Data coming from upstream sources are either empty `{}` or show the data that has arrived.  Acks coming from downstream destinations show the count remaining.  At `{0}` the ack is satisfied.
 ```
