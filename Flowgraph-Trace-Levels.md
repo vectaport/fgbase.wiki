@@ -11,7 +11,7 @@ const (
 )
 ``` 
 
-* `Q` suppresses all trace output (anything printed through [Tracef](https://godoc.org/github.com/vectaport/flowgraph#Tracef)).  Errors are not suppressed.
+* `Q` suppresses all trace output (anything printed through [Node.Tracef](https://godoc.org/github.com/vectaport/flowgraph#Node.Tracef)).  Errors are not suppressed.
 * `V` traces each [Node](https://godoc.org/github.com/vectaport/flowgraph#Node) firing, showing inputs as they were before firing, outputs as they are after firing.
 ```
 tbi(0:0) ;e0=7
