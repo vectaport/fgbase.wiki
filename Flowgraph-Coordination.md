@@ -284,4 +284,4 @@ steerv is the name of the Node, it's globally unique id is 2, it has fired six t
 
 * More detail on [trace level](https://github.com/vectaport/flowgraph/wiki/Flowgraph-Trace-Levels) detail.
 
-* This writeup on [flow-based programming](http://en.wikipedia.org/wiki/Flow-based_programming) gives a good overview of the flowgraph paradigm.  This flowgraph package augments with a ready-send protocol, similar to MPI. 
+* This writeup on [flow-based programming](http://en.wikipedia.org/wiki/Flow-based_programming) gives a good overview of the flowgraph paradigm.  This flowgraph package augments this paradigm with a ready-send protocol, similar to MPI. 
