@@ -8,6 +8,18 @@ The mapper function signature used by [FuncMap](https://godoc.org/github.com/vec
 type MapSel func(*Node) int
 ```
 
+For example, this function variable sends a string of capital letters to one of 26 reducers:
 
+```
+	var mapSel = func(n *flowgraph.Node) int {
+                i,ok := n.Srcs[0].Val.(int)
+	        if ok {return i%nreduce}
+                s,ok := n.Srcs[0].Val.(string)
+		if ok {
+                        return int(s[0]-'A')*nreduce/26
+		}
+                return -1
+        }
+```
 
 _to be continued_
