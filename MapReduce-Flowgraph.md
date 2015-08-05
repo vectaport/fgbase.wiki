@@ -2,11 +2,12 @@ MapReduce is a particular kind of flowgraph that is usually implemented with poo
 
 First off, Go offers the efficiency of a compiled language as well as the ease of use of a scripting language.  So it isn't necessary to write a MapReduce framework in one language and write mapper and reducer plugins in another language.  The plugins are simply Go function pointers.
 
-The mapper function signature is:
+The mapper function signature is used by FuncMap to select an output [Edge](https://godoc.org/github.com/vectaport/flowgraph#Edge) to use given the current input and the internal state of mapper [Node](https://godoc.org/github.com/vectaport/flowgraph#Node):
 
-```
-// MapSel is the function signature used by FuncMap to select an output edge given                                                                                                                                                        
-// current input and internal state of the Node.                                                                                                                                                                                          
+```                                                                                                                                                                                        
 type MapSel func(*Node) int
 ```
+
+
+
 _to be continued_
