@@ -58,5 +58,5 @@ func reducer(n *flowgraph.Node, datum,collection flowgraph.Datum) flowgraph.Datu
 }
 ```
 
-The Node pointer is provided to both the mapper and the reducer function so the [tracing mechanism](https://github.com/vectaport/flowgraph/wiki/Trace-Level-Details) can be used to debug them.
+The Node pointer is provided to both the mapper and the reducer function so the [tracing mechanism](https://github.com/vectaport/flowgraph/wiki/Flowgraph-Trace-Levels) can be used to debug them.
 _to be continued_
