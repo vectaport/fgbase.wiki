@@ -8,37 +8,37 @@ The mapper function signature used by [FuncMap](https://godoc.org/github.com/vec
 func(*Node) int
 ```
 
-For example, this function variable sends a string of capital letters to one of n reducers:
+For example, this function variable sends a string of capital letters to one of n reducers (`nreduce` is a local variable within the scope of the function variable):
 
 ```
-var mapper = func(n *flowgraph.Node) int {
-        s,ok := n.Srcs[0].Val.(string)
-        if ok {
-                return int(s[0]-'A')*nreduce/26
+        var mapper = func(n *flowgraph.Node, datum flowgraph.Datum) int {
+                s,ok := datum.(string)
+                if ok {
+                        return int(s[0]-'A')*nreduce/26
+                }
+                return -1
         }
-        return -1
-}
 ```
 
 The reducer function signature used by [FuncReduce](https://godoc.org/github.com/vectaport/flowgraph#FuncReduce) reduces a stream of [Datum](https://godoc.org/github.com/vectaport/flowgraph#Datum) (the empty interface) to a single Datum:
 
 ```                                                                                                                                                                                        
-func(n *Node, s,d Datum) Datum
+func(n *Node, datum,collection Datum) Datum
 ```
 
 For example, this function variable inserts each new string into a sorted slice of strings, using a binary search:
 
 ```
-func reducer(n *flowgraph.Node, s, d flowgraph.Datum) flowgraph.Datum {
-        dict := d.([]string)
-        ss := s.(string)
+func reducer(n *flowgraph.Node, datum,collection flowgraph.Datum) flowgraph.Datum {
+        c := collection.([]string)
+        s := datum.(string)
         lo := 0
-        hi := len(dict)-1
+        hi := len(c)-1
         for lo<=hi {
                 mid := (lo+hi)/2
-                if ss < dict[mid] {
+                if s < c[mid] {
                         hi = mid-1
-                } else if ss > dict[mid] {
+                } else if s > c[mid] {
                         lo = mid+1
                 } else {
                         lo = mid
@@ -47,13 +47,13 @@ func reducer(n *flowgraph.Node, s, d flowgraph.Datum) flowgraph.Datum {
         }
         i := lo
 
-        dict = append(dict, ss)
-        if i<len(dict)-1 {
-                copy(dict[i+1:], dict[i:])
-                dict[i] = ss
+        c = append(c, s)
+        if i<len(c)-1 {
+                copy(c[i+1:], c[i:])
+                c[i] = s
         }
 
-        return dict
+        return c
 
 }
 ```
