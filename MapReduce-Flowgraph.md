@@ -8,7 +8,7 @@ The mapper function signature used by [FuncMap](https://godoc.org/github.com/vec
 func(*Node) int
 ```
 
-For example, this function variable sends a string of capital letters to one of n reducers (`nreduce` is a local variable within the scope of the function variable):
+For example, this function variable sends a string of capital letters to one of n reducers. `nreduce` is a local variable within the scope of the function variable.  Strings that don't start with a capital letter are sunk.
 
 ```
         var mapper = func(n *flowgraph.Node, datum flowgraph.Datum) int {
