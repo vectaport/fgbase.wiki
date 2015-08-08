@@ -47,7 +47,6 @@ func reducer(n *flowgraph.Node, s, d flowgraph.Datum) flowgraph.Datum {
         }
         i := lo
 
-
         dict = append(dict, ss)
         if i<len(dict)-1 {
                 copy(dict[i+1:], dict[i:])
