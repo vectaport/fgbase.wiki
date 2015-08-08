@@ -20,4 +20,44 @@ var mapper = func(n *flowgraph.Node) int {
 }
 ```
 
+The reducer function signature used by [FuncReduce](https://godoc.org/github.com/vectaport/flowgraph#FuncReduce) reduces a stream of [Datum](https://godoc.org/github.com/vectaport/flowgraph#Datum) (the empty interface) to a single Datum:
+
+```                                                                                                                                                                                        
+func(n *Node, s,d Datum) Datum
+```
+
+For example, this function variable inserts each new string into a sorted slice of strings, using a binary search:
+
+```
+func reducer(n *flowgraph.Node, s, d flowgraph.Datum) flowgraph.Datum {
+        dict := d.([]string)
+        ss := s.(string)
+        lo := 0
+        hi := len(dict)-1
+        for lo<=hi {
+                mid := (lo+hi)/2
+                if ss < dict[mid] {
+                        hi = mid-1
+                } else if ss > dict[mid] {
+                        lo = mid+1
+                } else {
+                        lo = mid
+                        break
+                }
+        }
+        i := lo
+
+
+        dict = append(dict, ss)
+        if i<len(dict)-1 {
+                copy(dict[i+1:], dict[i:])
+                dict[i] = ss
+        }
+
+        return dict
+
+}
+```
+
+
 _to be continued_
