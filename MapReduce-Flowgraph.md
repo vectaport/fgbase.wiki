@@ -11,7 +11,7 @@ func(*Node) int
 For example, this function variable sends a string of capital letters to one of n reducers:
 
 ```
-var mapSel = func(n *flowgraph.Node) int {
+var mapper = func(n *flowgraph.Node) int {
         s,ok := n.Srcs[0].Val.(string)
         if ok {
                 return int(s[0]-'A')*nreduce/26
