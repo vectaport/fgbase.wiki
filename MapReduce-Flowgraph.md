@@ -5,7 +5,7 @@ First off, Go offers the efficiency of a compiled language as well as the ease o
 The mapper function signature used by [FuncMap](https://godoc.org/github.com/vectaport/flowgraph#FuncMap) maps [Node](https://godoc.org/github.com/vectaport/flowgraph#Node) input to one of n output [Edge](https://godoc.org/github.com/vectaport/flowgraph#Edge)s:
 
 ```                                                                                                                                                                                        
-type MapSel func(*Node) int
+func(*Node) int
 ```
 
 For example, this function variable sends a string of capital letters to one of n reducers:
