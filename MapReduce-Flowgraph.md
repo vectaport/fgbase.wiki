@@ -20,7 +20,7 @@ For example, this function variable sends a string of capital letters to one of 
         }
 ```
 
- `nreduce` is a local variable within the scope of the function variable.  Strings that don't start with a capital letter are sunk.
+ `nreduce` is a local variable within the scope of the function variable (because it is only at the point of declaring the plugin that the number of reducers is known).  Strings that don't start with a capital letter are sunk.
 
 The reducer function signature used by [FuncReduce](https://godoc.org/github.com/vectaport/flowgraph#FuncReduce) reduces a stream of [Datum](https://godoc.org/github.com/vectaport/flowgraph#Datum) (the empty interface) to a single aggregate or summary Datum:
 
