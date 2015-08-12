@@ -2,6 +2,8 @@ MapReduce is a particular kind of flowgraph that is usually implemented with poo
 
 First off, Go offers the efficiency of a compiled language as well as the ease of use of a scripting language.  So it isn't necessary to write a MapReduce framework in one language and write mapper and reducer plugins in another language.  The plugins are simply Go function pointers.
 
+## MapReduce Plugins
+
 The mapper function signature used by [FuncMap](https://godoc.org/github.com/vectaport/flowgraph#FuncMap) maps a single [Datum](https://godoc.org/github.com/vectaport/flowgraph#Datum) (the empty interface) to one of n output [Edge](https://godoc.org/github.com/vectaport/flowgraph#Edge)s:
 
 ```                                                                                                                                                                                        
@@ -64,6 +66,8 @@ func reducer(n *flowgraph.Node, datum,collection flowgraph.Datum) flowgraph.Datu
 
 
 The Node pointer is provided to both the mapper and the reducer function so the [tracing mechanism](https://github.com/vectaport/flowgraph/wiki/Flowgraph-Trace-Levels) can be used to debug them.
+
+## MapReduce Results
 
 ![ncore chart](https://raw.githubusercontent.com/vectaport/flowgraph_test/master/ncoreB.png)
 
