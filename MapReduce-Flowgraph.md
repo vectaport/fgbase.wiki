@@ -80,5 +80,3 @@ The curve is almost linear at .5X from cores 1 through 4, but certainly logarith
 Improvements to Go or this package or this example could bias this curve toward more efficient scaling.  But the logarithmic result isn't surprising in any distributed system with a global bottleneck, like shared memory on a multi-core machine.  When the cost of any centralized mechanism increases at a faster rate than the aggregate capability, scaling is curtailed.  
 
 Soon enough operating systems and hardware will evolve to avoid the use of global bottlenecks as much as possible (cloud on a chip), and Go seems ready for that evolution with its default support for copy-by-value that makes you think twice before relying on a global pointer.
-
-_to be continued_
