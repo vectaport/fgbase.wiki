@@ -3,11 +3,12 @@ A flowgraph oriented logger traces the execution of a flowgraph by rendering dif
 ```
 // Trace level constants.                                                                                                      
 const (
-        Q = iota  // quiet                                                                                                     
-        V         // trace Node firing                                                                                         
-        VV        // trace channel IO                                                                                          
-        VVV       // trace state before select                                                                                 
-        VVVV      // full-length array dumps                                                                                   
+        QQ = iota  // very quiet for minimal stats
+        Q          // quiet, default                                                                                 
+        V          // trace Node firing                                                                                         
+        VV         // trace channel IO                                                                                          
+        VVV        // trace state before select                                                                                 
+        VVVV       // full-length array dumps                                                                                   
 )
 ``` 
 
@@ -52,5 +53,7 @@ steerc(4:*) <<e4={};e5={0},e6={0}>>
 steerc(4:0) <<e4=6;e5={0},e6={0}>>
 ```
 * `VVVV` traces everything that has proven at all useful in debugging the flowgraph package.  It also dumps the entirety of slice data, avoiding the ellipsis shortened slices of the lower trace levels.
+
+* `QQ` simplifies the default output of the `Q` mode to facilitate embedding in CSV files.  A commented and new-line terminated statistics becomes just nothing more than comma-separated numerics.
 
 Trace samples from tbiterator target of flowgraph_test [Makefile](https://github.com/vectaport/flowgraph_test/blob/master/Makefile).
