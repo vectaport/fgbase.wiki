@@ -73,6 +73,6 @@ Using 4 mappers and 26 reducers with a channel buffer size of 512 the following 
 
 ![ncore chart](https://raw.githubusercontent.com/vectaport/flowgraph_test/master/ncoreB.png)
 
-Four mappers was determined to be enough to keep the 26 reducers busy in practice, and also makes sense given the O(1) work of the mappers and the O(logn) work of the reducers.  The curve is almost linear at .5X from cores 1 through 4, but certainly logarithmic from 1 to 8.  In either case, there is value in  being able to expend more to achieve greater performance (whether linear or logarithmic increases in cost), if you can also save money when demand slackens (at either a linear or exponential decrease in cost).
+Four mappers was determined to be enough to keep the 26 reducers busy in practice, and also makes sense given the O(1) work of the mappers and the O(logn) work of the reducers.  The curve is almost linear at .5X from cores 1 through 4, but certainly logarithmic from 1 to 8.  In either case, there is value in  being able to expend more to achieve greater performance (with either linear or logarithmic decreases in efficiency), if you can also save money when demand slackens (with either linear or exponential increase in efficiency).
 
 _to be continued_
