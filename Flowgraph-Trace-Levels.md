@@ -12,7 +12,7 @@ const (
 )
 ``` 
 
-* `Q` suppresses all trace output (anything printed through [Node.Tracef] (https://godoc.org/github.com/vectaport/flowgraph#Node.Tracef)).  Errors are not suppressed. (`QQ` simplifies the default output of the `Q` mode to facilitate embedding in CSV files.  A commented and new-line terminated statistics becomes just nothing more than comma-separated numerics.)
+* `Q` suppresses all trace output (anything printed through [Node.Tracef] (https://godoc.org/github.com/vectaport/flowgraph#Node.Tracef)).  Errors are not suppressed.
 
 * `V` traces each [Node](https://godoc.org/github.com/vectaport/flowgraph#Node) firing, showing inputs as they were before firing, outputs as they are after firing.
 ```
@@ -54,5 +54,7 @@ steerc(4:*) <<e4={};e5={0},e6={0}>>
 steerc(4:0) <<e4=6;e5={0},e6={0}>>
 ```
 * `VVVV` traces everything that has proven at all useful in debugging the flowgraph package.  It also dumps the entirety of slice data, avoiding the ellipsis shortened slices of the lower trace levels.
+
+* `QQ` simplifies the default output of the `Q` mode to facilitate embedding in CSV files.  A commented and new-line terminated statistics becomes just nothing more than comma-separated numerics.
 
 Trace samples from tbiterator target of flowgraph_test [Makefile](https://github.com/vectaport/flowgraph_test/blob/master/Makefile).
