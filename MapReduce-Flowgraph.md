@@ -73,6 +73,10 @@ Using 4 mappers and 26 reducers with a channel buffer size of 512 the following 
 
 ![ncore chart](https://raw.githubusercontent.com/vectaport/flowgraph_test/master/ncoreB.png)
 
-Four mappers was determined to be enough to keep the 26 reducers busy in practice, and also makes sense given the O(1) work of the mappers and the O(logn) work of the reducers.  The curve is almost linear at .5X from cores 1 through 4, but certainly logarithmic from 1 to 8.  In either case, there is value in  being able to expend more to achieve greater performance (with either linear or logarithmic decreases in efficiency), if you can also save money when demand slackens (with either linear or exponential increase in efficiency).
+Four mappers was determined to be enough to keep the 26 reducers busy in practice, and also makes sense given the O(1) work of the mappers and the O(logn) work of the reducers.  
+
+The curve is almost linear at .5X from cores 1 through 4, but certainly logarithmic from 1 to 8.  In either case, there is value in  being able to expend more to achieve greater performance (with either linear or logarithmic decreases in efficiency), if you can also save money when demand slackens (with either linear or exponential increase in efficiency).  
+
+Improvements to Go or this package or this example could bias this curve toward more efficient scaling.  But the logarithmic result isn't surprising in any distributing system with a global bottleneck, like shared memory on a multi-core machine.  As the number of processors grows, the cost of any centralized mechanism increases at a faster rate.  Operating systems and hardware can evolve to avoid global bottlenecks as much as possible, and Go seems ready for that evolution with its default support for copy-by-value that makes you think twice before relying on a global pointer.
 
 _to be continued_
