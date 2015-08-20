@@ -73,6 +73,8 @@ The flowgraph for this example of map-reduce looks like this:
 
 ![](https://raw.githubusercontent.com/vectaport/flowgraph_test/master/tbmapreduce.png)
 
+The Edge's between the mappers and the reducers are grey to show they are shared between all the mappers.  The sharing automatically increments the channel size to the maximum number of sharers, so as to have adequate storage for the arrival of at least one value from all the upstream mappers at once.  The package automatically reserves room for each upstream neighbor when dynamically buffering.
+
 The output test benches (tbo) can be made to only ping the reducers intermittently, but for this example the sorted slice is passed on each time is it updated.  This is only the slice that points the sorted strings in memory, not the entire set of sorted strings.
 
 To compose this flowgraph, the main package first parses command-line flags using [ConfigByFlag](https://godoc.org/github.com/vectaport/flowgraph#ConfigByFlag), adding -nreduce and -nmap to the standard set, and overriding defaults for -ncore, -trace, and -sec:
