@@ -52,7 +52,6 @@ type Node struct {
         ID int64                   // unique id                                                                                            
         Name string                // for tracing                                                                                          
         Cnt int64                  // execution count  
-        Aux Datum                                                                           
         Srcs []*Edge               // upstream links                                                                                       
         Dsts []*Edge               // downstream links                                                                                     
         RdyFunc NodeRdy            // func to test Edge readiness 
