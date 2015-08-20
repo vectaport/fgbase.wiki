@@ -73,6 +73,8 @@ The flowgraph for map-reduce looks like this:
 
 ![](https://raw.githubusercontent.com/vectaport/flowgraph_test/master/tbmapreduce.png)
 
+The output test benches (tbo) can be made to only ping the reducers intermittently, but for this example the sorted slice is passed on each time is it updated.  This is only the slice that points the sorted strings in memory, not the entire set of sorted strings.
+
 ### MapReduce Results
 
 Using 4 mappers and 26 reducers with a channel buffer size of 512 the following chart across number of cores was generated using the above example plugins:
