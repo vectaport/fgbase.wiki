@@ -80,11 +80,11 @@ To compose this flowgraph, the main package first parses command-line flags usin
 ```
 func main() {
 
-	nreducep := flag.Int("nreduce", 26, "number of reducers")
+        nreducep := flag.Int("nreduce", 26, "number of reducers")
         nmapp := flag.Int("nmap", 128, "number of mappers")
         flowgraph.ConfigByFlag(map[string]interface{}{ "ncore":6, "trace": "Q", "sec":4})
-	nreduce := *nreducep
-	nmap := *nmapp
+        nreduce := *nreducep
+        nmap := *nmapp
 ```
 
 ### MapReduce Results
