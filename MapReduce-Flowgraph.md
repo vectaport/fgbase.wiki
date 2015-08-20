@@ -69,7 +69,7 @@ The Node pointer is provided to both the mapper and the reducer function so the 
 
 ### MapReduce Flowgraph
 
-The flowgraph for map-reduce looks like this:
+The flowgraph for this example of map-reduce looks like this:
 
 ![](https://raw.githubusercontent.com/vectaport/flowgraph_test/master/tbmapreduce.png)
 
