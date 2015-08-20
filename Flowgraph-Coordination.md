@@ -20,7 +20,6 @@ type Edge struct {
         Val Datum          // generic empty interface                                                                                                               
         RdyCnt int         // readiness of I/O                                                                                                                      
         NoOut bool         // set true to inhibit one output, data or ack                                                                                           
-        Aux Datum          // auxiliary empty interface to hold state                                                                                               
 }
 ```
 
@@ -167,15 +166,15 @@ func main() {
 
         e,n := flowgraph.MakeGraph(4,5)
 
-        // initialize different state in the two source testbenches (tbi)                                                                                           
-        e[0].Aux = 0
-        e[1].Aux = 1000
-
         n[0] = tbi(e[0])
         n[1] = tbi(e[1])
         n[2] = flowgraph.FuncSteerv(e[0], e[1], e[2], e[3])
         n[3] = tbo(e[2])
         n[4] = tbo(e[3])
+
+          // initialize different state in the two source testbenches (tbi)                                                                                           
+        n[0].Aux = 0
+        n[1].Aux = 1000
 
         flowgraph.RunAll(n, time.Second)
 
