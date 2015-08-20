@@ -185,16 +185,16 @@ func main() {
 ![](https://raw.githubusercontent.com/vectaport/flowgraph_test/master/steerv_diag.png)
 
 
-The source (or input) testbench has only outputs, has no ready function (the default requires all data and acknowledges ready), and a fire function that assigns x.Aux to the output x.Val, and toggles the Aux value on x if less than 1, otherwise increments it:
+The source (or input) testbench has only outputs, has no ready function (the default requires all data and acknowledges ready), and a fire function that assigns n.Aux to the output x.Val, and toggles the Aux value if less than or equal to 1, otherwise increments it:
 
 ```
 func tbiFire(n *flowgraph.Node) {
         x := n.Dsts[0]
-        x.Val = x.Aux
-        if (x.Aux.(int)<=1) {
-                x.Aux = (x.Aux.(int) + 1)%2
+        x.Val = n.Aux
+        if (n.Aux.(int)<=1) {
+                n.Aux = (n.Aux.(int) + 1)%2
         } else {
-                x.Aux = x.Aux.(int) + 1
+                n.Aux = n.Aux.(int) + 1
         }
 }
 
