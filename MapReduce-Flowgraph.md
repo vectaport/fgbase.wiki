@@ -87,6 +87,74 @@ func main() {
         nmap := *nmapp
 ```
 
+Memory for a flowgraph of necessary size is allocated:
+
+```
+        e,n := flowgraph.MakeGraph(nmap+nreduce*2,nmap*2+nreduce*2)
+
+
+```
+
+and then the first rank is filled in with input test benches:
+
+```
+	for i:= 0; i<nmap; i++ {
+                n[i] = tbi(e[i])
+	}
+```
+
+
+The mapper is a Pool of FuncMap that all share the same 26 output Edges:
+
+```
+	p := flowgraph.FuncMap(e[0:nmap], e[nmap:nmap+nreduce], mapper)
+        copy(n[nmap:2*nmap], p.Nodes())
+
+```
+
+and the reducers each have their own input and output Edges, but the input Edge is shared by all the upstream mappers:
+
+```
+        for i:= 0; i<nreduce; i++ {
+	        n[2*nmap+i] = flowgraph.FuncReduce(e[nmap+i], e[nmap+nreduce+i], reducer)
+        }
+```
+
+Finally the output test benches hook up downstream of the reducers:
+
+```
+	for i:= 0; i<nreduce; i++ {
+                n[2*nmap+nreduce+i] = tbo(e[nmap+nreduce+i])
+	}
+
+```
+
+The rest of main sets up and runs all the Nodes as goroutines, then reporting stats after time over:
+
+```
+	tboBase = int64(2*nmap+nreduce)
+        tboHz = make([]float64, nreduce)
+
+        flowgraph.RunAll(n)
+
+        sum := 0.0
+        for i:=0; i<len(tboHz); i++ {
+                sum += tboHz[i]
+        }
+
+        speed := sum/1000
+        hzstr := "Khz\n"
+        if sum>1000*1000 {
+                speed = speed/1000
+                hzstr = "Mhz\n"
+        }
+        if flowgraph.TraceLevel==flowgraph.QQ {
+                hzstr = ""
+        }
+        flowgraph.StdoutLog.Printf("%.2f%s", speed, hzstr)
+}
+
+```
 ### MapReduce Results
 
 Using 4 mappers and 26 reducers with a channel buffer size of 512 the following chart across number of cores was generated using the above example plugins:
