@@ -96,16 +96,16 @@ Memory for a flowgraph of necessary size is allocated:
 and then the first rank is filled in with input test benches:
 
 ```
-	for i:= 0; i<nmap; i++ {
+        for i:= 0; i<nmap; i++ {
                 n[i] = tbi(e[i])
-	}
+        }
 ```
 
 
 The mapper is a Pool of FuncMap that all share the same 26 output Edges:
 
 ```
-	p := flowgraph.FuncMap(e[0:nmap], e[nmap:nmap+nreduce], mapper)
+        p := flowgraph.FuncMap(e[0:nmap], e[nmap:nmap+nreduce], mapper)
         copy(n[nmap:2*nmap], p.Nodes())
 ```
 
@@ -113,22 +113,22 @@ and the reducers each have their own input and output Edges, but the input Edge 
 
 ```
         for i:= 0; i<nreduce; i++ {
-	        n[2*nmap+i] = flowgraph.FuncReduce(e[nmap+i], e[nmap+nreduce+i], reducer)
+                n[2*nmap+i] = flowgraph.FuncReduce(e[nmap+i], e[nmap+nreduce+i], reducer)
         }
 ```
 
 Finally the output test benches hook up downstream of the reducers:
 
 ```
-	for i:= 0; i<nreduce; i++ {
+        for i:= 0; i<nreduce; i++ {
                 n[2*nmap+nreduce+i] = tbo(e[nmap+nreduce+i])
-	}
+        }
 ```
 
 The rest of main sets up and runs all the Nodes as goroutines, then reporting stats after time over:
 
 ```
-	tboBase = int64(2*nmap+nreduce)
+        tboBase = int64(2*nmap+nreduce)
         tboHz = make([]float64, nreduce)
 
         flowgraph.RunAll(n)
