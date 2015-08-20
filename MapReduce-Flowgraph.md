@@ -91,8 +91,6 @@ Memory for a flowgraph of necessary size is allocated:
 
 ```
         e,n := flowgraph.MakeGraph(nmap+nreduce*2,nmap*2+nreduce*2)
-
-
 ```
 
 and then the first rank is filled in with input test benches:
@@ -109,7 +107,6 @@ The mapper is a Pool of FuncMap that all share the same 26 output Edges:
 ```
 	p := flowgraph.FuncMap(e[0:nmap], e[nmap:nmap+nreduce], mapper)
         copy(n[nmap:2*nmap], p.Nodes())
-
 ```
 
 and the reducers each have their own input and output Edges, but the input Edge is shared by all the upstream mappers:
@@ -126,7 +123,6 @@ Finally the output test benches hook up downstream of the reducers:
 	for i:= 0; i<nreduce; i++ {
                 n[2*nmap+nreduce+i] = tbo(e[nmap+nreduce+i])
 	}
-
 ```
 
 The rest of main sets up and runs all the Nodes as goroutines, then reporting stats after time over:
@@ -153,7 +149,6 @@ The rest of main sets up and runs all the Nodes as goroutines, then reporting st
         }
         flowgraph.StdoutLog.Printf("%.2f%s", speed, hzstr)
 }
-
 ```
 ### MapReduce Results
 
