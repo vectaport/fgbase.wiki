@@ -40,18 +40,18 @@ either(2:*) 7 <- e1.Data (s)
 tbi(0:1) e0.Data <- 3
 either(2:0) e1.Ack <-
 ```
-* `VVV` traces the Node state before each input (data or ack) and before each firing.  Data coming from upstream sources are either empty `{}` or show the data that has arrived.  Acks coming from downstream destinations show the count remaining.  At `{0}` the ack is satisfied.
+* `VVV` traces the Node state before each input (data or ack) and before each firing.  Data coming from upstream sources are either empty `{}` or show the data that has arrived.  Acks coming from downstream destinations show the count remaining.  At `k0` the ack is satisfied.
 ```
 tbi(0:0) <<;e0={0}>>
-rdy(1:*) <<e0={},e5=0;e1={0}>>
-rdy(1:0) <<e0=7,e5=0;e1={0}>>
-either(2:*) <<e1={},e6={};e2={0}>>
-either(2:0) <<e1=7,e6={};e2={0}>>
-sub(3:*) <<e2={},e3=1;e4={0}>>
-sub(3:0) <<e2=7,e3=1;e4={0}>>
-steerc(4:*) <<e4={};e5={1},e6={0}>>
-steerc(4:*) <<e4={};e5={0},e6={0}>>
-steerc(4:0) <<e4=6;e5={0},e6={0}>>
+rdy(1:*) <<e0={},e5=0;e1=k0>>
+rdy(1:0) <<e0=7,e5=0;e1=k0>>
+either(2:*) <<e1={},e6={};e2=k0>>
+either(2:0) <<e1=7,e6={};e2=k0>>
+sub(3:*) <<e2={},e3=1;e4=k0>>
+sub(3:0) <<e2=7,e3=1;e4=k0>>
+steerc(4:*) <<e4={};e5=k1,e6=k0>>
+steerc(4:*) <<e4={};e5=k0,e6=k0>>
+steerc(4:0) <<e4=6;e5=k0,e6=k0>>
 ```
 * `VVVV` traces everything that has proven at all useful in debugging the flowgraph package.  It also dumps the entirety of slice data, avoiding the ellipsis shortened slices of the lower trace levels.
 
