@@ -42,7 +42,7 @@ either(2:0) e1.Ack <-
 ```
 * `VVV` traces the Node state before each input (data or ack) and before each firing.  Data coming from upstream sources are either empty `{}` or show the data that has arrived.  Acks coming from downstream destinations show the count remaining.  At `k0` the ack is satisfied.
 ```
-tbi(0:0) <<;e0={0}>>
+tbi(0:0) <<;e0=k0>>
 rdy(1:*) <<e0={},e5=0;e1=k0>>
 rdy(1:0) <<e0=7,e5=0;e1=k0>>
 either(2:*) <<e1={},e6={};e2=k0>>
