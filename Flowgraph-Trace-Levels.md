@@ -27,6 +27,8 @@ sub(3:1) e2=6,e3=1;e4=5
 steerc(4:1) e4=5;e5={},e6=5
 either(2:2) e1={},e6=5;e2=5
 ```
+From [Flowgraph Coordination](https://github.com/vectaport/flowgraph/wiki/Flowgraph-Coordination): 
+
 > Each log entry has the form:  
 > _nodename(nodeid:firecnt) [srclist];[dstlist]_
 
