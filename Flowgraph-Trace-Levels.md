@@ -27,6 +27,18 @@ sub(3:1) e2=6,e3=1;e4=5
 steerc(4:1) e4=5;e5={},e6=5
 either(2:2) e1={},e6=5;e2=5
 ```
+Each log entry has the form:  
+_nodename(nodeid:firecnt) [srclist];[dstlist]_
+
+A srclist or dstlist has this form:  
+_edgename=type(val)[,edgename=type(val)[,...,edgename=type(val)]]_
+
+So for this log entry:
+
+`steerv(2:5) e0=int(1),e1=int(1005):e2={},e3=int(1005)`
+
+steerv is the name of the Node, it's globally unique id is 2, it has fired six times (0 thru 5), and this time its e0 input steered the e1 input (1005) to the second output (e3).  "{}" indicates an empty input or output.
+
 * `VV` also traces channel IO, each read or write of data and acknowledge channels.  The acks only show the channel with an arrow to the left (write) or right (read). `*` indicates a Node hasn't fired yet.  `(s)` indicates a read happened out of a select statement.  `(!s)` indicates an opportunistic read happened on a non-empty channel.
 ```
 tbi(0:0) e0.Data <- 7
