@@ -273,11 +273,11 @@ Each log entry has the form:
 _nodename(nodeid:firecnt) [srclist];[dstlist]_
 
 A srclist or dstlist has this form:  
-_edgename=type(val)[,edgename=type(val)[,...,edgename=type(val)]]_
+_edgename=val[,edgename=val[,...,edgename=val]]_
 
 So for this log entry:
 
-`steerv(2:5) e0=int(1),e1=int(1005):e2={},e3=int(1005)`
+`steerv(2:5) e0=1,e1=1005:e2={},e3=int1005`
 
 steerv is the name of the Node, it's globally unique id is 2, it has fired six times (0 thru 5), and this time its e0 input steered the e1 input (1005) to the second output (e3).  "{}" indicates an empty input or output.
 
