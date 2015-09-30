@@ -42,16 +42,16 @@ from [Flowgraph Coordination](https://github.com/vectaport/flowgraph/wiki/Flowgr
 > steerv is the name of the Node, it's globally unique id is 2, it has fired six times (0 thru 5), and this time its e0 input steered the e1 input (1005) to the second output (e3).  "_" indicates an empty input or output.
 
 
-* `VV` also traces channel IO, each read or write of data and acknowledge channels.  The acks only show the channel with an arrow to the left (write) or right (read). `*` indicates a Node hasn't fired yet.  `(s)` indicates a read happened out of a select statement.  `(!s)` indicates an opportunistic read happened on a non-empty channel.
+* `VV` also traces channel IO, each read or write of data and acknowledge channels.  The acks only show the channel with an arrow to the left (write) or right (read). `*` indicates a Node hasn't fired yet.  `// s` indicates a read happened out of a select statement.  `// !s` indicates an opportunistic read happened on a non-empty channel.
 ```
 tbi(0:0) e0.Data <- 7
-rdy(1:*) 7 <- e0.Data (s)
+rdy(1:*) 7 <- e0.Data // s
 rdy(1:0) e0.Ack <-
 rdy(1:0) e5.Ack <-
 rdy(1:0) e1.Data <- 7
-steerc(4:*) <- e5.Ack (s)
-tbi(0:0) <- e0.Ack (s)
-either(2:*) 7 <- e1.Data (s)
+steerc(4:*) <- e5.Ack // s
+tbi(0:0) <- e0.Ack // s
+oeither(2:*) 7 <- e1.Data // s
 tbi(0:1) e0.Data <- 3
 either(2:0) e1.Ack <-
 ```
