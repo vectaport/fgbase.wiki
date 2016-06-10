@@ -12,33 +12,25 @@ An [Edge](https://godoc.org/github.com/vectaport/flowgraph#Edge) struct holds ch
 type Edge struct {
 
         // values shared by upstream and downstream Node                                                                                                            
-        Name string        // for trace                                                                                                                             
-        Data *[]chan Datum // slice of data channels                                                                                                                
-        Ack chan Nada      // request (or acknowledge) channel                                                                                                      
+        Name string              // for trace                                                                                                                             
+        Data *[]chan interface{} // slice of data channels                                                                                                                
+        Ack chan struct{}        // request (or acknowledge) channel                                                                                                      
 
         // values unique to upstream and downstream Node                                                                                                            
-        Val Datum          // generic empty interface                                                                                                               
-        RdyCnt int         // readiness of I/O                                                                                                                      
-        NoOut bool         // set true to inhibit one output, data or ack                                                                                           
+        Val interface{}         // generic empty interface                                                                                                               
+        RdyCnt int              // readiness of I/O                                                                                                                      
+        NoOut bool              // set true to inhibit one output, data or ack                                                                                           
 }
 ```
 
-[Datum](https://godoc.org/github.com/vectaport/flowgraph#Datum) is the general purpose empty interface that can take on any value:
-
-`type Datum interface{}`
-
-[Nada](https://godoc.org/github.com/vectaport/flowgraph#Nada) is the zero-size empty struct, adequate for conveying an acknowledge (request) upstream, used to avoid blocking writes:
-
-`type Nada struct{}`
-
 [MakeEdge](https://godoc.org/github.com/vectaport/flowgraph#MakeEdge) initializes the Edge structure with an optional value to initialize data flow:
 
-`func MakeEdge(name string, initVal Datum) Edge`
+`func MakeEdge(name string, initVal interface{}) Edge`
 
 There are also methods for Edge's that will only be connected on one end (a dangling edge).  If the upstream end is disconnected it repeatedly supplies a constant value as input to the Node.  If the downstream end is disconnected it continuously sinks any output value:
 
 ```
-func (e *Edge) Const(d Datum)
+func (e *Edge) Const(d interface{})
 func (e *Edge) Sink()
 ```
 
@@ -56,7 +48,7 @@ type Node struct {
         Dsts []*Edge               // downstream links                                                                                     
         RdyFunc NodeRdy            // func to test Edge readiness 
         FireFunc NodeFire          // func to fire Node execution 
-        Aux Datum                  // auxiliary empty interface to hold state                                                                                                                                                        
+        Aux interface{}            // auxiliary empty interface to hold state                                                                                                                                                        
         ...                                                                  
 }
 ```
