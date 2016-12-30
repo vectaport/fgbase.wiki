@@ -180,7 +180,7 @@ The source (or input) testbench has only outputs, has no ready function (the def
 ```
 func tbiFire(n *flowgraph.Node) {
         x := n.Dsts[0]
-        x.Val = n.Aux
+        x.DstPut(n.Aux)
         if (n.Aux.(int)<=1) {
                 n.Aux = (n.Aux.(int) + 1)%2
         } else {
