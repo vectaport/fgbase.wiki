@@ -19,7 +19,7 @@ type Edge struct {
         // values unique to upstream and downstream Node                                                                                                            
         Val interface{}         // generic empty interface                                                                                                               
         RdyCnt int              // readiness of I/O                                                                                                                      
-        NoOut bool              // set true to inhibit one output, data or ack                                                                                           
+        Flow bool               // set true to allow one output, data or ack                                                                                           
 }
 ```
 
@@ -108,7 +108,7 @@ func steervRdy (n *Node) bool {
 }
 ```
 
-steervFire prepares to transmit data on the chosen output, and suppress it on the other:
+steervFire prepares to transmit data on the chosen output, and suppress it on the other (using Edge.SrcGet to pull a value from the incoming edge, and Edge.DstPut to push a value onto an outgoing edge):
 
 ```
 func steervFire (n *Node) {
@@ -117,11 +117,9 @@ func steervFire (n *Node) {
         x := n.Dsts[0]
         y := n.Dsts[1]
         if (ZeroTest(a.Val)) {
-                x.Val = b.Val
-                y.NoOut = true
+                x.DstPut(b.SrcGet())
         } else {
-                y.Val = b.Val
-                x.NoOut = true
+                y.DstPut(b.SrcGet())
         }
 }
 ```
