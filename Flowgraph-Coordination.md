@@ -108,7 +108,7 @@ func steervRdy (n *Node) bool {
 }
 ```
 
-steervFire prepares to transmit data on the chosen output, and suppress it on the other (using Edge.SrcGet to pull a value from the incoming edge, and Edge.DstPut to push a value onto an outgoing edge):
+steervFire prepares to transmit data on the chosen output, and suppress it on the other (using [Edge.SrcGet](https://godoc.org/github.com/vectaport/flowgraph#Edge.SrcGet) to pull a value from the incoming edge, and [Edge.DstPut](https://godoc.org/github.com/vectaport/flowgraph#Edge.DstPut) to push a value onto an outgoing edge):
 
 ```
 func steervFire (n *Node) {
