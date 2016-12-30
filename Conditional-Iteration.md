@@ -36,7 +36,7 @@ func tbi(x flowgraph.Edge) flowgraph.Node {
                 nil, []*flowgraph.Edge{&x}, // src and dst Edge's
                 nil,                        // NodeRdy func
                 func(n *flowgraph.Node) {   // NodeFire func
-                        n.Dsts[0].Val = rand.Intn(15)+1 })
+                        n.Dsts[0].DstPut(rand.Intn(15)+1) })
 	return node
 }
 ```
