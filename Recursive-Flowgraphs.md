@@ -96,6 +96,7 @@ func qsortFire (n *Node) {
         // Ack early if Node available for upstream use.
         ackEarly := p.Alloc(n, 1)
         if ackEarly {
+                a.Flow = true
                 a.SendAck(n)
                 a.NoOut = true
         }
@@ -122,7 +123,8 @@ This allocation of a Pool Node must be balanced by a freeing of a Pool Node when
 The `bushel` is extracted from the [Datum](https://godoc.org/github.com/vectaport/flowgraph#Datum) but only the [RecursiveSort](https://godoc.org/github.com/vectaport/flowgraph#RecursiveSort) interface is visible, and can be used for displaying state:
 
 ```
-        d,ok := a.Val.(RecursiveSort)
+        av := a.SrcGet()
+        d,ok := av.(RecursiveSort)
         if !ok {
                 n.LogError("not of type RecursiveSort (%T)\n", a.Val)
                 return
@@ -142,9 +144,8 @@ If the slice to be sorted is small enough so that it no longer makes sense to di
 
         if l <= 4096 || !p.Alloc(n, 2) {
                 sort.Sort(d)
-                x.Val=n.NodeWrap(d)
+                x.DstPut(n.NodeWrap(d))
                 x.SendData(n)
-                x.NoOut = true  // inhibit further output on this Edge
                 return
         }
 ```
@@ -165,7 +166,7 @@ Knowing where to recurse, the slice undergoing sort is split into above and belo
         var lo,hi Datum
         if mlo>1 {
                 lo = n.NodeWrap(d.SubSlice(0, mlo))
-                xBack.Val = lo
+                xBack.DstPut(lo)
                 xBack.SendData(n)
                 x.RdyCnt++
         } else {
@@ -173,7 +174,7 @@ Knowing where to recurse, the slice undergoing sort is split into above and belo
         }
         if l-mhi>1 {
                 hi = n.NodeWrap(d.SubSlice(mhi, l))
-                xBack.Val = hi
+                xBack.DstPut(hi)
                 xBack.SendData(n)
                 x.RdyCnt++
         } else {
@@ -181,11 +182,10 @@ Knowing where to recurse, the slice undergoing sort is split into above and belo
         }
 ```
 
-Finally pack both outputs into the actual output Edge `x` so the trace system can output them both (separated by a "|"), and disable any further output for `x`.
+Finally pack both outputs into the actual output Edge `x` so the trace system can output them both (separated by a "|"), and leave any further output for `x` disabled (by not using [Edge.DstPut](https://godoc.org/github.com/vectaport/flowgraph#Edge.DstPut) to set [Edge.Flow](https://godoc.org/github.com/vectaport/flowgraph#Edge.Flow)).
 
 ```
         x.Val = DoubleDatum{lo, hi} // for tracing as lo|hi.                                                                                                                                
-        x.NoOut = true
 
 }
 ```
