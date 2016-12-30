@@ -21,16 +21,16 @@ The eventual [bufio.ReadWriter](http://golang.org/pkg/bufio/#ReadWriter) is stor
 func srcFire (n *Node) {	 
         x := n.Dsts[0] 		 
         rw := n.Aux.(*bufio.ReadWriter)
-        var err error
 
         // read data string
-        x.Val, err = rw.ReadString('\n')
+        xv, err := rw.ReadString('\n')
         if err != nil {
                 n.Errorf("%v", err)
                 close(x.Data)
                 x.Data = nil
                 return
         }
+        x.DstPut(xv)
 
         // write ack
         _, err = rw.WriteString("\n")
@@ -55,6 +55,7 @@ func dstFire (n *Node) {
         var err error
 
         // read ack
+        a.Flow = true
         if s.Initialized  {
                 _, err = rw.ReadString('\n')
                 if err != nil { 
