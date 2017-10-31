@@ -51,7 +51,7 @@ rdy(1:0) e5.Ack <-
 rdy(1:0) e1.Data <- 7
 steerc(4:*) <- e5.Ack // select
 tbi(0:0) <- e0.Ack // select
-oeither(2:*) 7 <- e1.Data // select
+either(2:*) 7 <- e1.Data // select
 tbi(0:1) e0.Data <- 3
 either(2:0) e1.Ack <-
 ```
