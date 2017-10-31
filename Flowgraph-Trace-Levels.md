@@ -68,7 +68,7 @@ steerc(4:*) <<e4=_;e5=k1,e6=k0>>
 steerc(4:*) <<e4=_;e5=k0,e6=k0>>
 steerc(4:0) <<e4=6;e5=k0,e6=k0>>
 ```
-* `VVVV` traces everything that has proven at all useful in debugging the flowgraph package.  It also dumps the entirety of slice data, avoiding the ellipsis shortened slices of the lower trace levels.
+* `VVVV` traces everything that has proven at all useful in debugging the flowgraph package.  It also dumps the entirety of slice data, avoiding the ellipsis shortened slices of the lower trace levels.  It also by default adds the time as a third colon-separated number after the node name.
 
 * `QQ` simplifies the output of the `Q` mode to facilitate embedding in CSV files.  Commented and new-line terminated statistics becomes nothing more than comma-separated numerics.
 
