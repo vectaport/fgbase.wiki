@@ -1,4 +1,4 @@
-Welcome to the flowgraph wiki!
+Welcome to the fgbase wiki!
 
 * [Flowgraph Coordination](http://github.com/vectaport/flowgraph/wiki/Flowgraph%20Coordination) --  how flowgraphs coordinate flow.
 * [Flowgraph Trace Levels](http://github.com/vectaport/flowgraph/wiki/Flowgraph%20Trace%20Levels) -- levels of available trace/debug info.
