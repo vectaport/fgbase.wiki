@@ -1,10 +1,10 @@
-The flowgraph package adds a layer of ready-send coordination on top of the existing support for concurrency and channels in Golang.  Each forward (empty interface) data channel is paired with a backward (empty struct) acknowledge channel, to ensure no data is sent before its needed. The benefits are scaleable concurrent systems where deadlock and unintentional race conditions can be avoided by construction. 
+The fgbase package adds a layer of ready-send coordination on top of the existing support for concurrency and channels in Golang.  Each forward (empty interface) data channel is paired with a backward (empty struct) acknowledge channel, to ensure no data is sent before its needed. The benefits are scaleable concurrent systems where deadlock and unintentional race conditions can be avoided by construction. 
 
-A flowgraph is made up of [Node](https://godoc.org/github.com/vectaport/flowgraph#Node)'s linked by [Edge](https://godoc.org/github.com/vectaport/flowgraph#Edge)'s. In a running flowgraph, every Node waits for a complete set of data from upstream and a complete set of acknowledges (requests) from downstream before executing a predefined function and sending the resultant data downstream and requests for the next data upstream.
+A flowgraph is made up of [Node](https://godoc.org/github.com/vectaport/fgbase#Node)'s linked by [Edge](https://godoc.org/github.com/vectaport/fgbase#Edge)'s. In a running flowgraph, every Node waits for a complete set of data from upstream and a complete set of acknowledges (requests) from downstream before executing a predefined function and sending the resultant data downstream and requests for the next data upstream.
 
-## flowgraph.Edge
+## fgbase.Edge
 
-An [Edge](https://godoc.org/github.com/vectaport/flowgraph#Edge) struct holds channels for the two-way communication between Node's (downstream data flow, upstream request or acknowledge flow), and at run-time stores the data flowing on the graph and the readiness flag for that flow:
+An [Edge](https://godoc.org/github.com/vectaport/fgbase#Edge) struct holds channels for the two-way communication between Node's (downstream data flow, upstream request or acknowledge flow), and at run-time stores the data flowing on the graph and the readiness flag for that flow:
 
 
 ```
@@ -23,7 +23,7 @@ type Edge struct {
 }
 ```
 
-[MakeEdge](https://godoc.org/github.com/vectaport/flowgraph#MakeEdge) initializes the Edge structure with an optional value to initialize data flow:
+[MakeEdge](https://godoc.org/github.com/vectaport/fgbase#MakeEdge) initializes the Edge structure with an optional value to initialize data flow:
 
 `func MakeEdge(name string, initVal interface{}) Edge`
 
@@ -36,7 +36,7 @@ func (e *Edge) Sink()
 
 ## flowgraph.Node
 
-A [Node](https://godoc.org/github.com/vectaport/flowgraph#Node) is a struct that holds the list of upstream (or source) and downstream (or destination) [Edge](https://godoc.org/github.com/vectaport/flowgraph#Edge)'s:
+A [Node](https://godoc.org/github.com/vectaport/fgbase#Node) is a struct that holds the list of upstream (or source) and downstream (or destination) [Edge](https://godoc.org/github.com/vectaport/fgbase#Edge)'s:
 
 ```
 // flowgraph Node                                                                                                                          
@@ -60,7 +60,7 @@ type NodeRdy func(*Node) bool
 type NodeFire func(*Node)
 ```
 
-[MakeNode](https://godoc.org/github.com/vectaport/flowgraph#MakeNode) initializes the Node structure with a slice for source (or upstream) Edge's and another for destination (or downstream) Edge's, along with the ready and fire functions.
+[MakeNode](https://godoc.org/github.com/vectaport/fgbase#MakeNode) initializes the Node structure with a slice for source (or upstream) Edge's and another for destination (or downstream) Edge's, along with the ready and fire functions.
 
 ```
 func MakeNode(
@@ -108,7 +108,7 @@ func steervRdy (n *Node) bool {
 }
 ```
 
-steervFire prepares to transmit data on the chosen output, and suppress it on the other (using [Edge.SrcGet](https://godoc.org/github.com/vectaport/flowgraph#Edge.SrcGet) to pull a value from the incoming edge, and [Edge.DstPut](https://godoc.org/github.com/vectaport/flowgraph#Edge.DstPut) to push a value onto an outgoing edge):
+steervFire prepares to transmit data on the chosen output, and suppress it on the other (using [Edge.SrcGet](https://godoc.org/github.com/vectaport/fgbase#Edge.SrcGet) to pull a value from the incoming edge, and [Edge.DstPut](https://godoc.org/github.com/vectaport/fgbase#Edge.DstPut) to push a value onto an outgoing edge):
 
 ```
 func steervFire (n *Node) {
@@ -153,13 +153,13 @@ The MakeEdges initializes the Edge's with a call to MakeEdge, MakeNodes only ret
 ```
 func main() {
 
-        flowgraph.TraceLevel = flowgraph.V
+        fgbase.TraceLevel = fgbase.V
 
-        e,n := flowgraph.MakeGraph(4,5)
+        e,n := fgbase.MakeGraph(4,5)
 
         n[0] = tbi(e[0])
         n[1] = tbi(e[1])
-        n[2] = flowgraph.FuncSteerv(e[0], e[1], e[2], e[3])
+        n[2] = fgbase.FuncSteerv(e[0], e[1], e[2], e[3])
         n[3] = tbo(e[2])
         n[4] = tbo(e[3])
 
@@ -167,18 +167,18 @@ func main() {
         n[0].Aux = 0
         n[1].Aux = 1000
 
-        flowgraph.RunAll(n, time.Second)
+        fgbase.RunAll(n, time.Second)
 
 }
 ```
 
-![](https://raw.githubusercontent.com/vectaport/flowgraph_test/master/steerv_diag.png)
+![](https://raw.githubusercontent.com/vectaport/fgbase_test/master/steerv_diag.png)
 
 
 The source (or input) testbench has only outputs, has no ready function (the default requires all data and acknowledges ready), and a fire function that assigns n.Aux to the output x.Val, and toggles the Aux value if less than or equal to 1, otherwise increments it:
 
 ```
-func tbiFire(n *flowgraph.Node) {
+func tbiFire(n *fgbase.Node) {
         x := n.Dsts[0]
         x.DstPut(n.Aux)
         if (n.Aux.(int)<=1) {
@@ -188,9 +188,9 @@ func tbiFire(n *flowgraph.Node) {
         }
 }
 
-func tbi(x flowgraph.Edge) {
-        node:=flowgraph.MakeNode("tbi", 
-                nil, []*flowgraph.Edge{&x},
+func tbi(x fbase.Edge) {
+        node:=fgbase.MakeNode("tbi", 
+                nil, []*fgbase.Edge{&x},
                 nil, tbiFire)
         node.Run()
 }
@@ -199,9 +199,9 @@ func tbi(x flowgraph.Edge) {
 The destination (or output) testbench has only inputs and no ready or fire func.  It effectively sinks the output:
 
 ```
-func tbo(a flowgraph.Edge) {
-        node:=flowgraph.MakeNode("tbo", 
-                []*flowgraph.Edge{&a}, nil, 
+func tbo(a fgbase.Edge) {
+        node:=fgbase.MakeNode("tbo", 
+                []*fgbase.Edge{&a}, nil, 
                 nil, nil)
         node.Run()
 }
@@ -273,6 +273,6 @@ steerv is the name of the Node, it's globally unique id is 2, it has fired six t
 
 ## More Info:
 
-* More detail on [trace level](https://github.com/vectaport/flowgraph/wiki/Flowgraph-Trace-Levels) detail.
+* More detail on [trace level](https://github.com/vectaport/fgbase/wiki/Flowgraph-Trace-Levels) detail.
 
 * This writeup on [flow-based programming](http://en.wikipedia.org/wiki/Flow-based_programming) gives a good overview of the flow-based paradigm.  This flowgraph package augments this paradigm with a ready-send protocol, similar to MPI. 
